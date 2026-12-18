@@ -1,0 +1,241 @@
+# Yosys synthesis script for standalone apb_uart core (sky130_fd_sc_hd)
+yosys -import
+
+set pdk_root [expr {[info exists ::env(PDK_ROOT)] ? $::env(PDK_ROOT) : "/foss/pdks"}]
+set lib_dir  "$pdk_root/sky130A/libs.ref/sky130_fd_sc_hd/lib"
+set lib_tt   "$lib_dir/sky130_fd_sc_hd__tt_025C_1v80.lib"
+set lib_ss   "$lib_dir/sky130_fd_sc_hd__ss_100C_1v60.lib"
+set lib_ff   "$lib_dir/sky130_fd_sc_hd__ff_n40C_1v95.lib"
+set tmp_dir  [expr {[info exists ::env(TMPDIR)] ? $::env(TMPDIR) : "/tmp"}]
+set pid_tag  [pid]
+set abc_sdc  [file join $tmp_dir "apb_uart_abc_${pid_tag}.sdc"]
+
+# ABC driver and load target (inv_2/Y, 0.0334 pF)
+set fp [open $abc_sdc w]
+puts $fp "set_driving_cell sky130_fd_sc_hd__inv_2"
+puts $fp "set_load 0.0334"
+close $fp
+
+read_liberty -lib $lib_tt
+
+read_verilog \
+    rtl/sync_2ff.v \
+    rtl/baud_gen.v \
+    rtl/uart_tx.v \
+    rtl/uart_rx.v \
+    rtl/apb_regs.v \
+    rtl/apb_uart.v
+
+hierarchy -check -top apb_uart
+yosys proc
+check -assert
+
+# Verify zero inferred latches
+select -assert-none t:\$dlatch* t:\$adlatch* t:\$sr*
+
+set gold_json [file join $tmp_dir "apb_uart_gold_q_${pid_tag}.json"]
+design -save pre_synth
+prep -top apb_uart -flatten
+dffunmap
+yosys select -set ff_q {t:$adff} {%x:+[Q]} w:* %i
+yosys rename -hide w:* @ff_q %d
+opt_clean
+write_json $gold_json
+design -load pre_synth
+design -delete pre_synth
+
+synth -top apb_uart -flatten -nofsm
+dfflibmap -liberty $lib_tt -dont_use *lpflow* -dont_use *__s*
+abc -liberty $lib_tt \
+    -dont_use *lpflow* \
+    -dont_use *__*_0 \
+    -dont_use *__s* \
+    -dont_use *clkdlybuf* \
+    -dont_use *clkbuf* \
+    -dont_use *clkinv* \
+    -dont_use *clkinvlp* \
+    -dont_use *dlygate* \
+    -dont_use *dlymetal* \
+    -dont_use *__probec_p_8 \
+    -dont_use *__a222oi_1 \
+    -dont_use *__o222ai_1 \
+    -dont_use *__o41ai_1 \
+    -dont_use *__a41oi_1 \
+    -dont_use *__a2111oi* \
+    -dont_use *__o2111ai* \
+    -dont_use *__a311oi* \
+    -dont_use *__o311ai* \
+    -dont_use *__nor4_1 \
+    -dont_use *__nor4b* \
+    -dont_use *__nor4bb* \
+    -dont_use *__bufinv* \
+    -dont_use *__bufbuf* \
+    -constr $abc_sdc -D 5000
+file delete -force $abc_sdc
+
+# Insert output buffers to preserve internal register net names for EQY
+iopadmap -bits -outpad sky130_fd_sc_hd__buf_2 A:X
+hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+opt_clean
+check -assert
+
+if {[catch {exec which openroad} or_bin] == 0 && $or_bin ne ""} {
+    set stage_v    [file join $tmp_dir "apb_uart_pre_rsz_${pid_tag}.v"]
+    set stage_json [file join $tmp_dir "apb_uart_pre_rsz_${pid_tag}.json"]
+    set or_tcl     [file join $tmp_dir "apb_uart_rsz_${pid_tag}.tcl"]
+    set rsz_v      [file join $tmp_dir "apb_uart_post_rsz_${pid_tag}.v"]
+    set rsz_json   [file join $tmp_dir "apb_uart_post_rsz_${pid_tag}.json"]
+    set fixed_json [file join $tmp_dir "apb_uart_fixed_rsz_${pid_tag}.json"]
+    set fix_py     [file join $tmp_dir "apb_uart_fix_q_${pid_tag}.py"]
+    set or_log     [file join $tmp_dir "apb_uart_or_${pid_tag}.log"]
+
+    yosys rename -enumerate {c:$*}
+    write_json $stage_json
+    write_verilog -noattr -noexpr -nohex $stage_v
+
+    set tlef  "$pdk_root/sky130A/libs.ref/sky130_fd_sc_hd/techlef/sky130_fd_sc_hd__nom.tlef"
+    set clef1 "$pdk_root/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_fd_sc_hd.lef"
+    set clef2 "$pdk_root/sky130A/libs.ref/sky130_fd_sc_hd/lef/sky130_ef_sc_hd.lef"
+
+    set for_tcl [open $or_tcl w]
+    puts $for_tcl "define_corners ss tt ff"
+    puts $for_tcl "read_liberty -corner ss $lib_ss"
+    puts $for_tcl "read_liberty -corner tt $lib_tt"
+    puts $for_tcl "read_liberty -corner ff $lib_ff"
+    puts $for_tcl "read_lef $tlef"
+    puts $for_tcl "read_lef $clef1"
+    puts $for_tcl "read_lef $clef2"
+    puts $for_tcl "read_verilog $stage_v"
+    puts $for_tcl "link_design apb_uart"
+    puts $for_tcl "initialize_floorplan -utilization 55 -aspect_ratio 1.0 -core_space 5.0 -site unithd"
+    puts $for_tcl "make_tracks"
+    puts $for_tcl "place_pins -hor_layers met3 -ver_layers met2"
+    puts $for_tcl "read_sdc asic/constraints/apb_uart.sdc"
+    puts $for_tcl "set_dont_use {sky130_fd_sc_hd__clkdlybuf* sky130_fd_sc_hd__*_0 sky130_fd_sc_hd__dlygate* sky130_fd_sc_hd__dlymetal* sky130_fd_sc_hd__probec_p_8 sky130_fd_sc_hd__lpflow* sky130_fd_sc_hd__clkinvlp* sky130_fd_sc_hd__a222oi_1 sky130_fd_sc_hd__o222ai_1 sky130_fd_sc_hd__o41ai_1 sky130_fd_sc_hd__a41oi_1 sky130_fd_sc_hd__a2111oi* sky130_fd_sc_hd__o2111ai* sky130_fd_sc_hd__a311oi* sky130_fd_sc_hd__o311ai* sky130_fd_sc_hd__nor4_1 sky130_fd_sc_hd__nor4b* sky130_fd_sc_hd__nor4bb* sky130_fd_sc_hd__clkbuf* sky130_fd_sc_hd__clkinv* sky130_fd_sc_hd__bufinv* sky130_fd_sc_hd__bufbuf* sky130_fd_sc_hd__s*}"
+    puts $for_tcl "set_wire_rc -signal -layer met2"
+    puts $for_tcl "set_wire_rc -clock -layer met3"
+    puts $for_tcl "global_placement -density 0.60"
+    puts $for_tcl "detailed_placement"
+    puts $for_tcl "repair_design -slew_margin 30 -cap_margin 20"
+    puts $for_tcl "repair_timing -hold -hold_margin 0.04"
+    puts $for_tcl "detailed_placement"
+    puts $for_tcl "write_verilog $rsz_v"
+    puts $for_tcl "exit"
+    close $for_tcl
+
+    exec openroad -exit -no_splash $or_tcl > $or_log 2>@1
+
+    design -reset
+    read_liberty -lib $lib_tt
+    read_verilog $rsz_v
+    hierarchy -check -top apb_uart
+    write_json $rsz_json
+
+    # Preserve canonical FF Q net names for EQY partition matching
+    set fpy [open $fix_py w]
+    puts $fpy {import json, sys
+
+gold_p, pre_p, post_p, out_p = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+gold = json.load(open(gold_p, encoding="utf-8"))
+pre = json.load(open(pre_p, encoding="utf-8"))
+post = json.load(open(post_p, encoding="utf-8"))
+m_gold = gold["modules"]["apb_uart"]
+m_pre = pre["modules"]["apb_uart"]
+m_post = post["modules"]["apb_uart"]
+ports_gold = set(m_gold["ports"].keys())
+ports_pre = set(m_pre["ports"].keys())
+ports_post = set(m_post["ports"].keys())
+
+gold_reg_names = {
+    nname
+    for nname, ninfo in m_gold["netnames"].items()
+    if ninfo.get("hide_name", 0) == 0 and nname not in ports_gold
+}
+
+ff_q_pre = {
+    cname: cinfo["connections"]["Q"][0]
+    for cname, cinfo in m_pre["cells"].items()
+    if cinfo["type"].startswith("sky130_fd_sc_hd__df") and "Q" in cinfo["connections"]
+}
+pre_bit_to_ff = {b: cname for cname, b in ff_q_pre.items()}
+ff_q_post = {
+    cname: m_post["cells"][cname]["connections"]["Q"][0]
+    for cname in ff_q_pre
+}
+post_ff_q_set = set(ff_q_post.values())
+
+reg_nets = {}
+covered = set()
+for nname in sorted(gold_reg_names):
+    ninfo = m_pre["netnames"].get(nname)
+    if not ninfo or nname in ports_pre:
+        continue
+    bits = ninfo["bits"]
+    hit = [b for b in bits if isinstance(b, int) and b in pre_bit_to_ff]
+    if hit:
+        reg_nets[nname] = ninfo
+        covered.update(hit)
+
+assert len(covered) == len(ff_q_pre), f"Uncovered FF Q bits: {len(covered)} != {len(ff_q_pre)}"
+
+for pname, pinfo in list(m_post["netnames"].items()):
+    if pname in ports_post or pname in reg_nets:
+        continue
+    if any(isinstance(b, int) and b in post_ff_q_set for b in pinfo["bits"]):
+        del m_post["netnames"][pname]
+
+displaced_bits = []
+for nname, ninfo_pre in reg_nets.items():
+    old_info = m_post["netnames"].get(nname)
+    if old_info:
+        for b in old_info["bits"]:
+            if isinstance(b, int) and b not in post_ff_q_set:
+                displaced_bits.append(b)
+    new_bits = []
+    for idx, b_pre in enumerate(ninfo_pre["bits"]):
+        if isinstance(b_pre, int) and b_pre in pre_bit_to_ff:
+            new_bits.append(ff_q_post[pre_bit_to_ff[b_pre]])
+        elif isinstance(b_pre, str):
+            new_bits.append(b_pre)
+        elif old_info and idx < len(old_info["bits"]):
+            new_bits.append(old_info["bits"][idx])
+        else:
+            new_bits.append("x")
+    while new_bits and new_bits[-1] == "x":
+        new_bits.pop()
+    m_post["netnames"][nname] = {
+        "hide_name": 0,
+        "bits": new_bits,
+        "offset": ninfo_pre.get("offset", 0),
+        "upto": ninfo_pre.get("upto", 0),
+        "attributes": {},
+    }
+
+for b in sorted(set(displaced_bits)):
+    m_post["netnames"][f"$rsz_displaced${b}"] = {
+        "hide_name": 1,
+        "bits": [b],
+        "attributes": {},
+    }
+
+post["modules"] = {"apb_uart": m_post}
+json.dump(post, open(out_p, "w", encoding="utf-8"))
+}
+    close $fpy
+    exec python3 $fix_py $gold_json $stage_json $rsz_json $fixed_json
+
+    design -reset
+    read_liberty -lib $lib_tt
+    read_json $fixed_json
+    hierarchy -check -top apb_uart
+    hilomap -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+    opt_clean
+    check -assert
+    file delete -force $gold_json $stage_v $stage_json $or_tcl $rsz_v $rsz_json $fixed_json $fix_py $or_log
+} else {
+    file delete -force $gold_json
+    error "FATAL: Khong tim thay openroad tren PATH; buoc sua DRV/Hold cho apb_uart_sky130_gl.v bat buoc can OpenROAD!"
+}
+
+stat -liberty $lib_tt
+write_verilog -noattr -noexpr -nohex asic/syn/apb_uart_sky130_gl.v

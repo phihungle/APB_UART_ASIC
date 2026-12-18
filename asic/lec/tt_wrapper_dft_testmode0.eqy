@@ -1,0 +1,51 @@
+# Yosys EQY equivalence config for pre-PnR tt_um_hust_apb_uart (test_mode = 0)
+[options]
+splitnets on
+
+[gold]
+read_verilog \
+    rtl/sync_2ff.v \
+    rtl/baud_gen.v \
+    rtl/uart_tx.v \
+    rtl/uart_rx.v \
+    rtl/apb_regs.v \
+    rtl/wrapper/spi2apb.v \
+    rtl/wrapper/tt_um_hust_apb_uart.v \
+    asic/lec/tm0_wrapper.v
+prep -top tt_um_hust_apb_uart_tm0 -flatten
+dffunmap
+opt_expr
+opt_clean
+select -set ff_q t:$adff %x:+[Q] w:u_dut.u_* %i
+rename -hide w:* @ff_q %d
+rename -hide w:u_dut.u_uart_tx.tx w:u_dut.u_uart_tx.tx_done w:u_dut.u_uart_rx.rts_n w:u_dut.u_apb_regs.rx_done_reg w:u_dut.u_apb_regs.parity_err_reg w:u_dut.u_apb_regs.irq
+opt_expr
+opt_clean
+
+[gate]
+read_liberty -wb -ignore_miss_func /foss/pdks/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_verilog asic/lec/pre_pnr_for_eqy.v asic/lec/tm0_wrapper.v
+hierarchy -top tt_um_hust_apb_uart_tm0
+setattr -mod -set keep_hierarchy 1 A:whitebox
+proc
+flatten
+opt_expr
+opt_clean
+select -set ff_q t:sky130_fd_sc_hd__*df* %x:+[Q] w:u_dut.u_* %i
+rename -hide w:* @ff_q %d
+rename -hide w:u_dut.u_uart_tx.tx w:u_dut.u_uart_tx.tx_done w:u_dut.u_uart_rx.rts_n w:u_dut.u_apb_regs.rx_done_reg w:u_dut.u_apb_regs.parity_err_reg w:u_dut.u_apb_regs.irq
+setattr -mod -unset keep_hierarchy A:whitebox
+proc
+flatten -wb
+dffunmap
+opt_expr
+opt_clean
+
+[strategy sat]
+use sat
+depth 10
+
+[strategy sby]
+use sby
+depth 10
+engine smtbmc yices

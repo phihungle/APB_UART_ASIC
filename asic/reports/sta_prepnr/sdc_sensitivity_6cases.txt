@@ -1,0 +1,16 @@
+=== BASELINE 3 CORNERS (PRE-ROUTE WRAPPER tt_um_hust_apb_uart, IDEAL CLOCK) ===
+CORNER=tt setup_ws=19.0657 setup_tns=0.0000 hold_ws=0.1894 hold_tns=0.0000 max_slew=0 max_cap=0 max_fanout=0
+CORNER=ss setup_ws=18.3566 setup_tns=0.0000 hold_ws=0.6204 hold_tns=0.0000 max_slew=0 max_cap=0 max_fanout=0
+CORNER=ff setup_ws=19.3148 setup_tns=0.0000 hold_ws=0.0303 hold_tns=0.0000 max_slew=0 max_cap=0 max_fanout=0
+=== EXP1 (unc setup 1.0ns @ ss, SDC=asic/sta/out/e8/exp1_unc_setup_1ns.sdc, RPT=asic/sta/out/e8/exp1_ss/setup.rpt) ===
+CORNER=ss setup_ws=17.6066 setup_tns=0.0000 hold_ws=0.6204 hold_tns=0.0000 max_slew=0 max_cap=0 max_fanout=0
+=== EXP2 (unc hold 0.0ns @ ff -> verifies exact +0.2500ns hold shift, SDC=asic/sta/out/e8/exp2_unc_hold_0ns.sdc, RPT=asic/sta/out/e8/exp2_ff/hold.rpt) ===
+CORNER=ff setup_ws=19.3148 setup_tns=0.0000 hold_ws=0.2803 hold_tns=0.0000 max_slew=0 max_cap=0 max_fanout=0
+=== EXP3 (in/out delay 20.0ns @ ss, SDC=asic/sta/out/e8/exp3_io_20ns.sdc, RPT=asic/sta/out/e8/exp3_ss/setup.rpt) ===
+CORNER=ss setup_ws=-1.8421 setup_tns=-12.2150 hold_ws=0.6204 hold_tns=0.0000 max_slew=0 max_cap=0 max_fanout=0
+=== EXP4 (set_load 0.1000pF @ ss, SDC=asic/sta/out/e8/exp4_load_0p1.sdc, RPT=asic/sta/out/e8/exp4_ss/checks.rpt) ===
+CORNER=ss setup_ws=18.3566 setup_tns=0.0000 hold_ws=0.6204 hold_tns=0.0000 max_slew=12 max_cap=0 max_fanout=0
+=== EXP5 (input_delay 0.0ns @ ff, SDC=asic/sta/out/e8/exp5_in_0ns.sdc, RPT=asic/sta/out/e8/exp5_ff/hold.rpt) ===
+CORNER=ff setup_ws=19.3148 setup_tns=0.0000 hold_ws=-0.2521 hold_tns=-36.4202 max_slew=0 max_cap=0 max_fanout=0
+=== EXP6 (set_input_transition 2.0ns alongside set_driving_cell inv_2 @ ss, SDC=asic/sta/out/e8/exp6_in_tran_2ns.sdc, RPT=asic/sta/out/e8/exp6_ss/setup.rpt) ===
+CORNER=ss setup_ws=18.3566 setup_tns=0.0000 hold_ws=0.6204 hold_tns=0.0000 max_slew=0 max_cap=0 max_fanout=0

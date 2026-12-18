@@ -1,0 +1,42 @@
+Clock: clk
+Sources: clk 
+Generated: no
+Virtual: yes
+Propagated: no
+Period: 40.000000
+
+===========================================================================
+report_clock_properties
+============================================================================
+Clock                   Period          Waveform
+----------------------------------------------------
+clk                  40.000000    0.000000 20.000000
+
+===========================================================================
+report_clock_latency
+============================================================================
+Clock clk
+rise -> rise
+    min     max
+0.000000 0.000000 source latency
+1.350093         network latency u_scan_048_u_spi2apb_pslverr_lat/CLK
+        1.897311 network latency u_scan_053_u_apb_regs_txdata_reg_3/CLK
+---------------
+1.350093 1.897311 latency
+        0.547219 skew
+
+fall -> fall
+    min     max
+0.000000 0.000000 source latency
+1.367868         network latency u_scan_048_u_spi2apb_pslverr_lat/CLK
+        1.842123 network latency u_scan_053_u_apb_regs_txdata_reg_3/CLK
+---------------
+1.367868 1.842123 latency
+        0.474255 skew
+
+
+
+===========================================================================
+report_clock_min_period
+============================================================================
+clk period_min = 9.62 fmax = 103.96

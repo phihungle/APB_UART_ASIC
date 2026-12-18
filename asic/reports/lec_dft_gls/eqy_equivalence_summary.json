@@ -1,0 +1,19 @@
+{
+  "tool": "Yosys EQY + SymbiYosys (yices-smt2)",
+  "core_apb_uart_rtl_vs_gl": {
+    "partitions_proved": 45,
+    "partitions_total": 45,
+    "status": "PASS"
+  },
+  "wrapper_prepnr_rtl_vs_dft_tm0": {
+    "partitions_proved": 77,
+    "partitions_total": 77,
+    "icg_subcycle_lemma": "PASS",
+    "status": "PASS"
+  },
+  "wrapper_postpnr_rtl_vs_silicon_tm0": {
+    "partitions_proved": 77,
+    "partitions_total": 77,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,51 @@
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  rtl_lint_and_cocotb:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Verilator, Yosys, Icarus Verilog, GCC & Cocotb
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y verilator yosys iverilog gcc python3-venv python3-pip
+          pip install --break-system-packages cocotb pytest
+
+      - name: Verify gate-level scan netlist sync
+        run: python3 scripts/sync_tt_src.py
+
+      - name: Run RP2040/RP2350 Python & C11 firmware host unit tests
+        run: python3 firmware/test_firmware_host.py --require-c11
+
+      - name: Static RTL lint (Q1..Q7 + Verilator -Wall + Yosys 0-latch check)
+        run: bash asic/lint/run_lint.sh
+
+      - name: Run Cocotb on pure behavioral RTL (RTL_PURE=yes)
+        run: |
+          rm -f test/results.xml
+          make -C test -B RTL_PURE=yes
+          python3 -c "import xml.etree.ElementTree as ET, sys; r=ET.parse('test/results.xml').getroot(); sys.exit(1 if r.findall('.//failure') else 0)"
+
+      - name: Run Cocotb on pre-PnR gate-level scan netlist (src/)
+        run: |
+          rm -f test/results.xml
+          make -C test -B
+          python3 -c "import xml.etree.ElementTree as ET, sys; r=ET.parse('test/results.xml').getroot(); sys.exit(1 if r.findall('.//failure') else 0)"
+
+      - name: Run Cocotb on post-PnR powered gate-level netlist (GATES=yes)
+        run: |
+          PDK_STAGE="$(mktemp -d)"
+          CELL_DST="${PDK_STAGE}/sky130A/libs.ref/sky130_fd_sc_hd/verilog"
+          mkdir -p "${CELL_DST}"
+          cp asic/gls/sky130_cells/primitives.v asic/gls/sky130_cells/sky130_fd_sc_hd.v "${CELL_DST}/"
+          export PDK_ROOT="${PDK_STAGE}"
+          rm -f test/results.xml
+          make -C test -B GATES=yes
+          python3 -c "import xml.etree.ElementTree as ET, sys; r=ET.parse('test/results.xml').getroot(); sys.exit(1 if r.findall('.//failure') else 0)"

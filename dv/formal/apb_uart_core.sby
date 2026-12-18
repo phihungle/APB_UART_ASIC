@@ -1,0 +1,30 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 20
+cover: mode cover
+cover: depth 48
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal sync_2ff.v baud_gen.v apb_regs.v uart_tx.v uart_rx.v apb_uart.v
+hierarchy -check -top apb_uart
+proc
+flatten
+expose apb_uart/u_uart_tx.state apb_uart/u_uart_rx.state apb_uart/u_uart_tx.last_idx apb_uart/u_uart_rx.last_bit apb_uart/u_apb_regs.txdata_reg apb_uart/u_apb_regs.rxdata_reg apb_uart/u_apb_regs.cfg_reg apb_uart/u_apb_regs.baud_reg apb_uart/u_apb_regs.ier_reg apb_uart/u_apb_regs.rx_done_reg apb_uart/u_apb_regs.overrun_reg apb_uart/u_baud_gen.cnt apb_uart/u_baud_gen.acc apb_uart/start_tx apb_uart/soft_rst apb_uart/rx_valid apb_uart/rx_data apb_uart/tick apb_uart/baud_en
+read -formal formal_apb_uart.sv
+prep -top formal_apb_uart
+
+[files]
+../../rtl/sync_2ff.v
+../../rtl/baud_gen.v
+../../rtl/apb_regs.v
+../../rtl/uart_tx.v
+../../rtl/uart_rx.v
+../../rtl/apb_uart.v
+formal_apb_uart.sv

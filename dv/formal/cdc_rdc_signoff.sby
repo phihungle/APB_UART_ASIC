@@ -1,0 +1,26 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+prove: depth 16
+cover: mode cover
+cover: depth 96
+
+[engines]
+smtbmc yices
+
+[script]
+read -formal sync_2ff.v spi2apb.v
+hierarchy -check -top spi2apb
+proc
+flatten
+expose spi2apb/bit_cnt spi2apb/cs_n_sync spi2apb/sclk_sync spi2apb/sclk_prev spi2apb/rw_reg spi2apb/addr_idx_reg spi2apb/cmd_err_reg spi2apb/data_sr spi2apb/pslverr_lat spi2apb/miso_q
+read -formal formal_cdc_rdc.sv
+prep -top formal_cdc_rdc
+
+[files]
+../../rtl/sync_2ff.v
+../../rtl/wrapper/spi2apb.v
+formal_cdc_rdc.sv

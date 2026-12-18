@@ -1,0 +1,10 @@
++incdir+tb
++define+FUNCTIONAL
++define+UNIT_DELAY=#1
++define+SIM
+../asic/gls/sky130_cells/primitives.v
+../asic/gls/default_wire.v
+../asic/gls/sky130_cells/sky130_fd_sc_hd.v
+../asic/gls/default_wire.v
+../src/tt_um_hust_apb_uart.v
+tb/tb_dft_top.sv

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.gds binary
+*.xlsx binary
+*.svp binary

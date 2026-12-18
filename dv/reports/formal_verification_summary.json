@@ -1,0 +1,28 @@
+{
+  "tool": "SymbiYosys + yices-smt2 (BMC + Unbounded Temporal k-Induction)",
+  "total_safety_properties_proved": 63,
+  "total_cover_properties_reached": 12,
+  "overall_status": "PASS",
+  "suites": {
+    "apb_uart_core": {
+      "assertions_proved": 21,
+      "covers_reached": 4,
+      "status": "PASS"
+    },
+    "spi2apb_bridge": {
+      "assertions_proved": 12,
+      "covers_reached": 3,
+      "status": "PASS"
+    },
+    "cdc_rdc_signoff": {
+      "assertions_proved": 13,
+      "covers_reached": 2,
+      "status": "PASS"
+    },
+    "e2e_uart_spi": {
+      "assertions_proved": 17,
+      "covers_reached": 3,
+      "status": "PASS"
+    }
+  }
+}

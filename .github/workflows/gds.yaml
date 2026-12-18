@@ -1,0 +1,42 @@
+name: gds
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  gds:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify gate-level scan netlist sync
+        run: python3 scripts/sync_tt_src.py
+
+      - name: Package GDSII, LEF, and post-PnR netlist
+        uses: TinyTapeout/tt-gds-action/custom_gds@main
+        with:
+          pdk: sky130A
+          top_module: tt_um_hust_apb_uart
+          gds_path: asic/pnr/tt_um_hust_apb_uart.gds
+          lef_path: asic/pnr/tt_um_hust_apb_uart.lef
+          verilog_path: test/gate_level_netlist.v
+
+      - name: Build Tiny Tapeout datasheet PDF
+        uses: TinyTapeout/tt-gds-action/docs@main
+        with:
+          pdk: sky130A
+
+  precheck:
+    needs: gds
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Run Tiny Tapeout Precheck
+        uses: TinyTapeout/tt-gds-action/precheck@main

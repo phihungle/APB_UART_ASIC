@@ -1,0 +1,66 @@
+# QuestaSim / ModelSim compiled libraries & databases
+asic/gls/work_*/
+dv/work/
+dv/*/_work/
+dv/run_*/
+*.ucdb
+*.wlf
+*.vstf
+modelsim.ini
+transcript
+dv/transcript
+asic/gls/transcript
+
+# Waveforms & logs
+*.vcd
+*.fst
+*.log
+logs/
+
+# Generated EDA run outputs & JSON/CSV reports
+asic/pnr/runs/
+asic/sta/out/
+asic/lec/eqy_out/
+asic/lec/eqy_tm0_out/
+asic/lec/eqy_pnr_out/
+asic/gls/runs/
+asic/gls/*_summary.json
+asic/dft/*_report.json
+asic/dft/*_summary.json
+asic/dft/atpg_patterns.json
+asic/dft/fault_diagnosis_dictionary.json
+asic/dft/post_route_scan_wirelength.json
+dv/results/
+dv/formal/*_report.json
+dv/dft/demo_runs/
+dv/dft/regressions/
+dv/dft/*_results.json
+dv/dft/*_summary.json
+firmware/*_report.json
+
+# Cocotb & Python build/cache files
+ci_test_artifacts/
+ci_fresh_artifacts/
+ci_gls_junit_artifacts/
+test/sim_build/
+test/results.xml
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS / Editor temporary files
+.DS_Store
+Thumbs.db
+*~
+*.swp
+
+# Explicitly keep final physical artifacts, gate-level netlists, SPEF/SDF/LIB views & curated reports
+!asic/pnr/tt_um_hust_apb_uart.*
+!asic/pnr/spef/**
+!asic/pnr/sdf/**
+!asic/pnr/lib/**
+!asic/syn/apb_uart_sky130_gl.v
+!asic/gls/apb_uart_*.sdf
+!test/gate_level_netlist.v
+!asic/reports/**
+!dv/reports/**

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="810" viewBox="0 0 1440 810">
+  <rect width="1440" height="810" fill="#FFFFFF"/>
+  <text x="20" y="26" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#0F172A">Trình tự Giao tiếp Toàn trình: RP2040 ↔ Cầu SPI 56-bit ↔ Thanh ghi APB4 ↔ Phát/Thu UART (8N1, 115,2 kbps)</text>
+  <rect x="16" y="128" width="1404" height="82" rx="5" fill="#F5F9FF" stroke="#93C5FD" stroke-width="1"/>
+  <rect x="22" y="147" width="96" height="44" rx="6" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5"/>
+  <text x="70" y="165" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#1E40AF">I. KHỞI TẠO</text>
+  <text x="70" y="181" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#1E40AF">(8N1 · 115,2k)</text>
+  <rect x="16" y="218" width="1404" height="198" rx="5" fill="#FCF9FF" stroke="#D8B4FE" stroke-width="1"/>
+  <rect x="22" y="295" width="96" height="44" rx="6" fill="#FFFFFF" stroke="#D8B4FE" stroke-width="1.5"/>
+  <text x="70" y="313" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#6B21A8">II. PHÁT TX</text>
+  <text x="70" y="329" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#6B21A8">('A' = 0x41)</text>
+  <rect x="16" y="424" width="1404" height="314" rx="5" fill="#F4FEFC" stroke="#99F6E4" stroke-width="1"/>
+  <rect x="22" y="559" width="96" height="44" rx="6" fill="#FFFFFF" stroke="#99F6E4" stroke-width="1.5"/>
+  <text x="70" y="577" text-anchor="middle" font-family="Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#0F766E">III. THU RX</text>
+  <text x="70" y="593" text-anchor="middle" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F766E">('Z' = 0x5A)</text>
+  <rect x="378" y="38" width="764" height="80" rx="7" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="760" y="56" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#1E293B">Chip ASIC: tt_um_hust_apb_uart (pclk = 25 MHz  ·  spi2apb + apb_regs + baud_gen 16× + uart_tx/rx)</text>
+  <line x1="220" y1="110" x2="220" y2="744" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <line x1="490" y1="110" x2="490" y2="744" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <line x1="760" y1="110" x2="760" y2="744" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <line x1="1030" y1="110" x2="1030" y2="744" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <line x1="1300" y1="110" x2="1300" y2="744" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6,5"/>
+  <rect x="122" y="66" width="196" height="44" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.8"/>
+  <text x="220" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0F172A">RP2040 (PIO SPI)</text>
+  <rect x="392" y="66" width="196" height="44" rx="8" fill="#DAE8FC" stroke="#6C8EBF" stroke-width="1.8"/>
+  <text x="490" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0F172A">u_spi2apb</text>
+  <rect x="662" y="66" width="196" height="44" rx="8" fill="#D5E8D4" stroke="#82B366" stroke-width="1.8"/>
+  <text x="760" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0F172A">u_apb_regs</text>
+  <rect x="932" y="66" width="196" height="44" rx="8" fill="#E1D5E7" stroke="#9673A6" stroke-width="1.8"/>
+  <text x="1030" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0F172A">u_uart_tx / u_uart_rx</text>
+  <rect x="1202" y="66" width="196" height="44" rx="8" fill="#FFF2CC" stroke="#D6B656" stroke-width="1.8"/>
+  <text x="1300" y="93" text-anchor="middle" font-family="Arial, sans-serif" font-size="14.5" font-weight="bold" fill="#0F172A">Thiết bị ngoại vi</text>
+  <text x="142" y="158" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">1</text>
+  <line x1="220" y1="154" x2="481" y2="154" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,154 479,149.5 479,158.5" fill="#1E293B"/>
+  <text x="355.0" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI ghi CFG=0x43, BAUD=0x900D</text>
+  <line x1="492" y1="154" x2="751" y2="154" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,154 749,149.5 749,158.5" fill="#1E293B"/>
+  <text x="625.0" y="148" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB ghi 0x008 (rx_dis=1), 0x014</text>
+  <text x="142" y="196" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">2</text>
+  <line x1="220" y1="192" x2="481" y2="192" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,192 479,187.5 479,196.5" fill="#1E293B"/>
+  <text x="355.0" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI ghi CFG = 0x03</text>
+  <line x1="492" y1="192" x2="751" y2="192" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,192 749,187.5 749,196.5" fill="#1E293B"/>
+  <text x="625.0" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB ghi 0x008 (8N1)</text>
+  <line x1="762" y1="192" x2="1021" y2="192" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="1028,192 1019,187.5 1019,196.5" fill="#1E293B"/>
+  <text x="895.0" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">rx_dis = 0</text>
+  <line x1="1032" y1="192" x2="1291" y2="192" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="1298,192 1289,187.5 1289,196.5" fill="#0F766E"/>
+  <text x="1165.0" y="186" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">rts_n = 0 (RX trống)</text>
+  <text x="142" y="250" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">3</text>
+  <line x1="220" y1="246" x2="481" y2="246" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,246 479,241.5 479,250.5" fill="#1E293B"/>
+  <text x="355.0" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI ghi TXDATA = 0x41</text>
+  <line x1="492" y1="246" x2="751" y2="246" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,246 749,241.5 749,250.5" fill="#1E293B"/>
+  <text x="625.0" y="240" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB ghi 0x000 ('A')</text>
+  <text x="142" y="288" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">4</text>
+  <line x1="220" y1="284" x2="481" y2="284" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,284 479,279.5 479,288.5" fill="#1E293B"/>
+  <text x="355.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI ghi CTRL = 0x01</text>
+  <line x1="492" y1="284" x2="751" y2="284" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,284 749,279.5 749,288.5" fill="#1E293B"/>
+  <text x="625.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB ghi 0x00C (start_tx)</text>
+  <line x1="762" y1="284" x2="1021" y2="284" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="1028,284 1019,279.5 1019,288.5" fill="#1E293B"/>
+  <text x="895.0" y="278" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">start_tx = 1 (tx_done → 0)</text>
+  <text x="142" y="326" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">5</text>
+  <line x1="220" y1="322" x2="481" y2="322" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,322 479,317.5 479,326.5" fill="#1E293B"/>
+  <text x="355.0" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI ghi IER = 0x01</text>
+  <line x1="492" y1="322" x2="751" y2="322" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,322 749,317.5 749,326.5" fill="#1E293B"/>
+  <text x="625.0" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB ghi 0x018 (tx_done_ie)</text>
+  <line x1="1300" y1="322" x2="1039" y2="322" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="1032,322 1041,317.5 1041,326.5" fill="#0F766E"/>
+  <text x="1165.0" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">cts_n = 0 (cho phép gửi)</text>
+  <text x="142" y="364" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">6</text>
+  <line x1="1030" y1="360" x2="1291" y2="360" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="1298,360 1289,355.5 1289,364.5" fill="#0F766E"/>
+  <text x="1165.0" y="354" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">tx: Start, 0x41, Stop (86,8 µs)</text>
+  <text x="142" y="402" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">7</text>
+  <line x1="1030" y1="398" x2="769" y2="398" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="762,398 771,393.5 771,402.5" fill="#0F766E"/>
+  <text x="895.0" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">tx_done = 1</text>
+  <line x1="758" y1="398" x2="229" y2="398" stroke="#C00000" stroke-width="2.3"/>
+  <polygon points="222,398 231,393.5 231,402.5" fill="#C00000"/>
+  <rect x="370.0" y="379" width="240" height="16" rx="3" fill="#FCF9FF"/>
+  <text x="490.0" y="392" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="bold" fill="#C00000">irq = 1 (tx_done_ie &amp; tx_done)</text>
+  <text x="142" y="456" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">8</text>
+  <line x1="220" y1="452" x2="481" y2="452" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,452 479,447.5 479,456.5" fill="#1E293B"/>
+  <text x="355.0" y="446" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI ghi IER = 0x02</text>
+  <line x1="492" y1="452" x2="751" y2="452" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,452 749,447.5 749,456.5" fill="#1E293B"/>
+  <text x="625.0" y="446" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB ghi 0x018 (rx_done_ie, irq→0)</text>
+  <text x="142" y="494" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">9</text>
+  <line x1="1300" y1="490" x2="1039" y2="490" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="1032,490 1041,485.5 1041,494.5" fill="#0F766E"/>
+  <text x="1165.0" y="484" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">rx: Start, 0x5A (MAJ3), Stop</text>
+  <line x1="1028" y1="490" x2="769" y2="490" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="762,490 771,485.5 771,494.5" fill="#0F766E"/>
+  <text x="895.0" y="484" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">rx_valid = 1, rx_data = 0x5A</text>
+  <text x="142" y="532" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">10</text>
+  <line x1="760" y1="528" x2="229" y2="528" stroke="#C00000" stroke-width="2.3"/>
+  <polygon points="222,528 231,523.5 231,532.5" fill="#C00000"/>
+  <rect x="370.0" y="509" width="240" height="16" rx="3" fill="#F4FEFC"/>
+  <text x="490.0" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="bold" fill="#C00000">irq = 1 (rx_done_ie &amp; rx_done)</text>
+  <line x1="760" y1="528" x2="1021" y2="528" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="1028,528 1019,523.5 1019,532.5" fill="#1E293B"/>
+  <text x="895.0" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">rx_done = 1</text>
+  <line x1="1032" y1="528" x2="1291" y2="528" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="1298,528 1289,523.5 1289,532.5" fill="#0F766E"/>
+  <text x="1165.0" y="522" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">rts_n = 1 (RXDATA đầy)</text>
+  <text x="142" y="570" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">11</text>
+  <line x1="220" y1="566" x2="481" y2="566" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,566 479,561.5 479,570.5" fill="#1E293B"/>
+  <text x="355.0" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI đọc STAT</text>
+  <line x1="492" y1="566" x2="751" y2="566" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,566 749,561.5 749,570.5" fill="#1E293B"/>
+  <text x="625.0" y="560" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB đọc 0x010</text>
+  <text x="142" y="608" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">12</text>
+  <line x1="760" y1="604" x2="499" y2="604" stroke="#334155" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <polygon points="492,604 501,599.5 501,608.5" fill="#334155"/>
+  <text x="625.0" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#334155">prdata = 0x03 (rx_done, tx_done)</text>
+  <line x1="488" y1="604" x2="229" y2="604" stroke="#334155" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <polygon points="222,604 231,599.5 231,608.5" fill="#334155"/>
+  <text x="355.0" y="598" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#334155">MISO B5 = 0x03</text>
+  <text x="142" y="646" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">13</text>
+  <line x1="220" y1="642" x2="481" y2="642" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="488,642 479,637.5 479,646.5" fill="#1E293B"/>
+  <text x="355.0" y="636" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">SPI đọc RXDATA</text>
+  <line x1="492" y1="642" x2="751" y2="642" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="758,642 749,637.5 749,646.5" fill="#1E293B"/>
+  <text x="625.0" y="636" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">APB đọc 0x004</text>
+  <text x="142" y="684" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">14</text>
+  <line x1="760" y1="680" x2="499" y2="680" stroke="#334155" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <polygon points="492,680 501,675.5 501,684.5" fill="#334155"/>
+  <text x="625.0" y="674" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#334155">prdata = 0x5A (xóa 4 cờ RX)</text>
+  <line x1="488" y1="680" x2="229" y2="680" stroke="#334155" stroke-width="1.9" stroke-dasharray="6,4"/>
+  <polygon points="222,680 231,675.5 231,684.5" fill="#334155"/>
+  <text x="355.0" y="674" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#334155">MISO B5 = 0x5A</text>
+  <text x="142" y="722" text-anchor="end" font-family="Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#475569">15</text>
+  <line x1="760" y1="718" x2="229" y2="718" stroke="#C00000" stroke-width="2.0" stroke-dasharray="6,4"/>
+  <polygon points="222,718 231,713.5 231,722.5" fill="#C00000"/>
+  <rect x="370.0" y="699" width="240" height="16" rx="3" fill="#F4FEFC"/>
+  <text x="490.0" y="712" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="bold" fill="#C00000">irq → 0</text>
+  <line x1="760" y1="718" x2="1021" y2="718" stroke="#1E293B" stroke-width="1.9"/>
+  <polygon points="1028,718 1019,713.5 1019,722.5" fill="#1E293B"/>
+  <text x="895.0" y="712" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#1E293B">rx_done = 0</text>
+  <line x1="1032" y1="718" x2="1291" y2="718" stroke="#0F766E" stroke-width="2.0"/>
+  <polygon points="1298,718 1289,713.5 1289,722.5" fill="#0F766E"/>
+  <text x="1165.0" y="712" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="normal" fill="#0F766E">rts_n = 0 (đón byte kế)</text>
+  <rect x="20" y="754" width="1400" height="36" rx="6" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="720" y="777" text-anchor="middle" font-family="Arial, sans-serif" font-size="12.8" font-weight="bold" fill="#1E293B">Khung SPI 56-bit (Mode 0, ≤ 2,5 MHz): [B0: cmd/addr] [B1: turn] [B2..B5: dữ liệu 32-bit] [B6: lỗi]   ·   Đọc RXDATA (0x004) tự xóa 4 cờ RX, hạ irq = 0 và mở rts_n = 0.</text>
+</svg>

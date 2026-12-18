@@ -1,0 +1,286 @@
+{
+  "corner": "nom_tt_025C_1v80 (1.80 V, 25.0 MHz / 40.0 ns)",
+  "netlist_path": "test/gate_level_netlist.v",
+  "netlist_sha256": "a93971864ce2c83d2c518749fc08b057e6ea0f0f6d9bd9acd290d90ddcc4eeca",
+  "overall_status": "PASS",
+  "results": {
+    "vectorless_default": {
+      "sequential": {
+        "internal_mw": 0.18701,
+        "switching_mw": 0.04343,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.23045
+      },
+      "combinational": {
+        "internal_mw": 0.09651,
+        "switching_mw": 0.1409,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.23741
+      },
+      "clock": {
+        "internal_mw": 0.04301,
+        "switching_mw": 0.05903,
+        "leakage_mw": 2e-06,
+        "total_mw": 0.10204
+      },
+      "macro": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "pad": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "total": {
+        "internal_mw": 0.32653,
+        "switching_mw": 0.24336,
+        "leakage_mw": 8e-06,
+        "total_mw": 0.56989
+      }
+    },
+    "vcd_uart_idle_25mhz": {
+      "sequential": {
+        "internal_mw": 0.0151,
+        "switching_mw": 0.00025,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.01536
+      },
+      "combinational": {
+        "internal_mw": 0.00037,
+        "switching_mw": 0.00075,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.00112
+      },
+      "clock": {
+        "internal_mw": 0.01322,
+        "switching_mw": 0.01532,
+        "leakage_mw": 2e-06,
+        "total_mw": 0.02855
+      },
+      "macro": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "pad": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "total": {
+        "internal_mw": 0.02869,
+        "switching_mw": 0.01632,
+        "leakage_mw": 8e-06,
+        "total_mw": 0.04502
+      },
+      "vcd_verification": {
+        "vcd_sha256": "e1ebe507d2365bd3a0b44cf9b4398f80633a12011060b8cd1c09f53f9dd72e4a",
+        "vcd_size_bytes": 748002,
+        "cycles": 250,
+        "window_ns": 10000.0,
+        "sclk_rising_edges": 0,
+        "apb_transactions": 0,
+        "apb_writes": 0,
+        "apb_reads": 0,
+        "decoded_tx_byte_hex": "0x00",
+        "spi_frames_log": [],
+        "total_energy_nj": 0.4502,
+        "energy_per_uart_byte_nj": null,
+        "energy_per_spi_frame_nj": null
+      }
+    },
+    "vcd_active_spi_uart_115200_25mhz": {
+      "sequential": {
+        "internal_mw": 0.03035,
+        "switching_mw": 0.00113,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.03148
+      },
+      "combinational": {
+        "internal_mw": 0.0025,
+        "switching_mw": 0.00323,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.00573
+      },
+      "clock": {
+        "internal_mw": 0.01617,
+        "switching_mw": 0.02024,
+        "leakage_mw": 2e-06,
+        "total_mw": 0.03641
+      },
+      "macro": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "pad": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "total": {
+        "internal_mw": 0.04901,
+        "switching_mw": 0.02461,
+        "leakage_mw": 8e-06,
+        "total_mw": 0.07363
+      },
+      "vcd_verification": {
+        "vcd_sha256": "869b1fcf9a3756096859a3946ed2f684d849e4554a45718bfbf99113d9665d21",
+        "vcd_size_bytes": 4547905,
+        "cycles": 5027,
+        "window_ns": 201080.0,
+        "sclk_rising_edges": 280,
+        "apb_transactions": 5,
+        "apb_writes": 3,
+        "apb_reads": 2,
+        "decoded_tx_byte_hex": "0xA5",
+        "spi_frames_log": [
+          "FRAME cmd=82 wdata=00000003 rdata=00000000 status=00",
+          "FRAME cmd=80 wdata=000000a5 rdata=00000000 status=00",
+          "FRAME cmd=83 wdata=00000001 rdata=00000000 status=00",
+          "FRAME cmd=04 wdata=00000000 rdata=00000003 status=00",
+          "FRAME cmd=01 wdata=00000000 rdata=0000005a status=00"
+        ],
+        "total_energy_nj": 14.8055,
+        "energy_per_uart_byte_nj": 7.4028,
+        "energy_per_spi_frame_nj": 2.9611
+      }
+    },
+    "vcd_peak_scan_shift_0101_25mhz": {
+      "sequential": {
+        "internal_mw": 0.29921,
+        "switching_mw": 0.08206,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.38128
+      },
+      "combinational": {
+        "internal_mw": 0.08018,
+        "switching_mw": 0.08369,
+        "leakage_mw": 2e-06,
+        "total_mw": 0.16387
+      },
+      "clock": {
+        "internal_mw": 0.05558,
+        "switching_mw": 0.09049,
+        "leakage_mw": 2e-06,
+        "total_mw": 0.14608
+      },
+      "macro": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "pad": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "total": {
+        "internal_mw": 0.43497,
+        "switching_mw": 0.25625,
+        "leakage_mw": 7e-06,
+        "total_mw": 0.69123
+      },
+      "vcd_verification": {
+        "vcd_sha256": "40c3558bd49237b8f4fe2158aba0f8cad23201b251cbef467bced7eea0ae96fc",
+        "vcd_size_bytes": 3018477,
+        "cycles": 240,
+        "window_ns": 9600.0,
+        "sclk_rising_edges": 0,
+        "apb_transactions": 0,
+        "apb_writes": 0,
+        "apb_reads": 0,
+        "decoded_tx_byte_hex": "0x00",
+        "spi_frames_log": [],
+        "total_energy_nj": 6.6358,
+        "energy_per_uart_byte_nj": null,
+        "energy_per_spi_frame_nj": null
+      }
+    },
+    "peak_scan_shift_ir_drop_25mhz": {
+      "model_scope": "Static PDNSim resistive grid analysis using VCD-annotated average cell currents; VPWR and VGND spatial maxima may occur at distinct die coordinates.",
+      "vpwr": {
+        "net": "VPWR",
+        "pdnsim_total_power_mw": 0.691,
+        "average_ir_drop_mv": 0.0144,
+        "worstcase_ir_drop_mv": 0.0435,
+        "worstcase_ir_drop_pct_vdd": 0.0024
+      },
+      "vgnd": {
+        "net": "VGND",
+        "pdnsim_total_power_mw": 0.691,
+        "average_ir_drop_mv": 0.0143,
+        "worstcase_ir_drop_mv": 0.0334,
+        "worstcase_ir_drop_pct_vdd": 0.0019
+      },
+      "combined_rail_drop_mv": 0.0769,
+      "combined_rail_drop_pct_1v80": 0.0043,
+      "estimated_10mhz_ate_shift_drop_mv": 0.0308,
+      "ir_budget_limit_pct_vdd": 5.0,
+      "status": "PASS"
+    },
+    "vcd_atpg_adjacent_fill_shift_25mhz": {
+      "sequential": {
+        "internal_mw": 0.2575,
+        "switching_mw": 0.03208,
+        "leakage_mw": 3e-06,
+        "total_mw": 0.28958
+      },
+      "combinational": {
+        "internal_mw": 0.03947,
+        "switching_mw": 0.04465,
+        "leakage_mw": 2e-06,
+        "total_mw": 0.08412
+      },
+      "clock": {
+        "internal_mw": 0.05535,
+        "switching_mw": 0.09056,
+        "leakage_mw": 2e-06,
+        "total_mw": 0.14591
+      },
+      "macro": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "pad": {
+        "internal_mw": 0.0,
+        "switching_mw": 0.0,
+        "leakage_mw": 0.0,
+        "total_mw": 0.0
+      },
+      "total": {
+        "internal_mw": 0.35232,
+        "switching_mw": 0.16729,
+        "leakage_mw": 7e-06,
+        "total_mw": 0.51961
+      },
+      "vcd_verification": {
+        "vcd_sha256": "544345bf05f4eed3625c8cd43fc3cb60732169eb486312d6b332d74ae8f3500c",
+        "vcd_size_bytes": 8956880,
+        "cycles": 1448,
+        "window_ns": 57920.0,
+        "sclk_rising_edges": 0,
+        "apb_transactions": 513,
+        "apb_writes": 333,
+        "apb_reads": 180,
+        "decoded_tx_byte_hex": "0x00",
+        "spi_frames_log": [],
+        "total_energy_nj": 30.0958,
+        "energy_per_uart_byte_nj": null,
+        "energy_per_spi_frame_nj": null
+      }
+    }
+  }
+}

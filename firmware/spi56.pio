@@ -1,0 +1,86 @@
+; RP2040 / RP2350 PIO programs for tt_um_hust_apb_uart (Pico C/C++ SDK)
+;   1. spi56_mode0  : SPI Mode 0 (CPOL=0, CPHA=0) with late MISO sampling (300 ns window at 2.5 MHz)
+;   2. dft_scan_ate : Synchronous 181-bit DFT scan shift engine
+.program spi56_mode0
+.side_set 1
+
+.wrap_target
+    out pins, 1   side 0 [1] ; Cycles 0..1: SCLK = 0, drive MOSI (MSB first)
+    nop           side 1     ; Cycle 2:     SCLK = 1 (ASIC samples MOSI)
+    in  pins, 1   side 1     ; Cycle 3:     Sample MISO near end of high phase
+.wrap
+
+; Synchronous scan shift helper:
+;   out pin 0 = ui_in[6] (scan_in), in pin 0 = uo_out[7] (scan_out), side_set 0 = clk
+.program dft_scan_ate
+.side_set 1
+
+.wrap_target
+    out pins, 1   side 0 [1] ; Drive scan_in while clk = 0
+    in  pins, 1   side 0     ; Sample scan_out prior to clk rising edge
+    nop           side 1 [1] ; Pulse clk = 1 to advance scan chain
+.wrap
+
+% c-sdk {
+#include "hardware/clocks.h"
+
+static inline void spi56_mode0_program_init(PIO pio, uint sm, uint offset,
+                                            uint pin_sclk, uint pin_mosi, uint pin_miso,
+                                            uint32_t sclk_hz) {
+    pio_sm_config c = spi56_mode0_program_get_default_config(offset);
+    sm_config_set_out_pins(&c, pin_mosi, 1);
+    sm_config_set_in_pins(&c, pin_miso);
+    sm_config_set_sideset_pins(&c, pin_sclk);
+    /* MSB-first (shift_right = false), autopull/autopush = true, threshold = 8 bits */
+    sm_config_set_out_shift(&c, false, true, 8);
+    sm_config_set_in_shift(&c, false, true, 8);
+
+    float clkdiv = (float)((double)clock_get_hz(clk_sys) / (4.0 * (double)sclk_hz));
+    if (clkdiv < 1.0f) {
+        clkdiv = 1.0f;
+    }
+    sm_config_set_clkdiv(&c, clkdiv);
+
+    uint32_t out_mask = (1u << pin_sclk) | (1u << pin_mosi);
+    uint32_t all_mask = out_mask | (1u << pin_miso);
+    pio_gpio_init(pio, pin_sclk);
+    pio_gpio_init(pio, pin_mosi);
+    pio_gpio_init(pio, pin_miso);
+    pio_sm_set_pins_with_mask(pio, sm, 0u, out_mask);
+    pio_sm_set_pindirs_with_mask(pio, sm, out_mask, all_mask);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_clear_fifos(pio, sm);
+    pio_sm_set_enabled(pio, sm, true);
+}
+
+static inline void dft_scan_ate_program_init(PIO pio, uint sm, uint offset,
+                                             uint pin_clk, uint pin_scan_in, uint pin_scan_out,
+                                             uint32_t shift_hz) {
+    pio_sm_config c = dft_scan_ate_program_get_default_config(offset);
+    sm_config_set_out_pins(&c, pin_scan_in, 1);
+    sm_config_set_in_pins(&c, pin_scan_out);
+    sm_config_set_sideset_pins(&c, pin_clk);
+    /* MSB-first (shift_right = false), autopull/autopush = true, threshold = 8 bits */
+    sm_config_set_out_shift(&c, false, true, 8);
+    sm_config_set_in_shift(&c, false, true, 8);
+
+    float clkdiv = (float)((double)clock_get_hz(clk_sys) / (5.0 * (double)shift_hz));
+    if (clkdiv < 1.0f) {
+        clkdiv = 1.0f;
+    }
+    sm_config_set_clkdiv(&c, clkdiv);
+
+    uint32_t out_mask = (1u << pin_clk) | (1u << pin_scan_in);
+    uint32_t all_mask = out_mask | (1u << pin_scan_out);
+    pio_gpio_init(pio, pin_clk);
+    pio_gpio_init(pio, pin_scan_in);
+    pio_gpio_init(pio, pin_scan_out);
+    pio_sm_set_pins_with_mask(pio, sm, 0u, out_mask);
+    pio_sm_set_pindirs_with_mask(pio, sm, out_mask, all_mask);
+
+    pio_sm_init(pio, sm, offset, &c);
+    pio_sm_clear_fifos(pio, sm);
+    pio_sm_set_enabled(pio, sm, true);
+}
+%}

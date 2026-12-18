@@ -1,0 +1,53 @@
+# Tiny Tapeout project configuration (Sky130A)
+project:
+  title:        "AMBA APB4 UART with 56-bit SPI Bridge and Gate-Level Scan Chain"
+  author:       "Le Phi Hung"
+  discord:      ""
+  description:  "Full-duplex AMBA APB4 UART (24 frame formats, 16-bit Q12.4 fractional baud 2400..1562500 bps at 25 MHz, RTS/CTS flow control, 3-sample majority vote, start-bit glitch filter) with 56-bit SPI Mode 0 bridge and 181-FF gate-level DFT scan chain."
+  language:     "Verilog"
+  clock_hz:     25000000
+
+  # Tile size: 1x1 Tiny Tapeout sky130A tile (~161 x 111.5 um)
+  tiles: "1x1"
+
+  # Top module name must start with "tt_um_"
+  top_module:  "tt_um_hust_apb_uart"
+
+  # rtl/ holds clean DFT-free behavioral RTL; src/ holds the gate-level scan-inserted netlist
+  source_files:
+    - "tt_um_hust_apb_uart.v"
+
+# Pinout mapping
+pinout:
+  # Inputs
+  ui[0]: "rx (UART serial receive input, idle=1)"
+  ui[1]: "cts_n (UART Clear-To-Send input, active-low)"
+  ui[2]: "spi_cs_n (SPI Slave chip select, active-low)"
+  ui[3]: "spi_sclk (SPI Mode 0 serial clock <= 2.5 MHz)"
+  ui[4]: "spi_mosi (SPI Master-Out Slave-In)"
+  ui[5]: "scan_en (DFT scan shift enable, active when test_mode=1)"
+  ui[6]: "scan_in (DFT serial scan data input)"
+  ui[7]: "test_mode (DFT mode enable; 0=normal functional mode, 1=DFT scan/capture)"
+
+  # Outputs
+  uo[0]: "tx (UART serial transmit output, idle=1)"
+  uo[1]: "rts_n (UART Request-To-Send output, active-low)"
+  uo[2]: "spi_miso (SPI Master-In Slave-Out)"
+  uo[3]: "tx_done (status mirror of STAT[0])"
+  uo[4]: "rx_done (status mirror of STAT[1])"
+  uo[5]: "parity_err (status mirror of STAT[2])"
+  uo[6]: "irq (registered active-high level interrupt)"
+  uo[7]: "scan_out (DFT serial scan output when test_mode=1; forced 0 when test_mode=0)"
+
+  # Bidirectional pins (configured as inputs uio_oe = 8'h00)
+  uio[0]: "dft_loc_icg_ovr (isolated when ui[7]=0; when ui[7]=1: 0=functional ICG capture, 1=LOC ICG override)"
+  uio[1]: ""
+  uio[2]: ""
+  uio[3]: ""
+  uio[4]: ""
+  uio[5]: ""
+  uio[6]: ""
+  uio[7]: ""
+
+# Do not change!
+yaml_version: 6

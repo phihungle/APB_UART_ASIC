@@ -1,0 +1,33 @@
+// P6.2: Register and output state reset via CTRL.soft_rst
+task automatic t_p6_2();
+  frame_cfg_t c = mk_cfg(8);
+  real b = bit_ns(BAUD_RATE[BAUD_I115200]);
+  logic r1, r2;
+  set_watchdog(5_000_000.0);
+  tb_start();
+  wr(ADDR_CFG,    32'h1A);
+  wr(ADDR_BAUD,   32'h8145);
+  wr(ADDR_IER,    32'h7);
+  wr(ADDR_TXDATA, 32'hA5);
+  repeat (2) @(vapb.cb);
+  #1;
+  check(vuart.irq === 1'b1, "irq = 1 trước soft_rst (tx_done_ie)");
+  check(vuart.rts_n === 1'b0, "rts_n = 0 trước soft_rst");
+  wr(ADDR_CTRL, CTRL_SOFT_RST);
+  #1;
+  r1 = vuart.rts_n;
+  @(vapb.cb);
+  #1;
+  r2 = vuart.rts_n;
+  check(r1 === 1'b1 || r2 === 1'b1, $sformatf("rts_n = 1 trong 2 chu kỳ reset mềm (mẫu %b, %b)", r1, r2));
+  @(vapb.cb);
+  rm.reset();
+  check_model_regs("sau soft_rst");
+  rd_chk(ADDR_STAT, STAT_RESET, "STAT sau soft_rst");
+  #1;
+  check(vuart.irq === 1'b0,   "irq = 0 sau soft_rst (IER = 0)");
+  check(vuart.tx === 1'b1,    "tx = 1 sau soft_rst");
+  check(vuart.rts_n === 1'b0, "rts_n = 0 sau khi reset mềm hoàn tất");
+  uart_setup(c, BAUD_I115200);
+  tx_and_check(8'h5C, c, b, "P6.2 khung sau soft_rst");
+endtask

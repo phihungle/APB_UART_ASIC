@@ -1,0 +1,463 @@
+{
+  "generated_utc": "2026-12-10T03:19:46Z",
+  "atpg_engine": "64-Bit Parallel Event-Driven Fault Simulator + Incremental Exact SMT/SAT Prover (yices-smt2)",
+  "netlist_evaluated": "test/gate_level_netlist.v",
+  "netlist_sha256": "a93971864ce2c83d2c518749fc08b057e6ea0f0f6d9bd9acd290d90ddcc4eeca",
+  "fault_model": "Uncollapsed Single Stuck-At (SA0 + SA1) across all gate, Scan-FF, and steady-PI CDC-FF pins",
+  "summary": {
+    "total_uncollapsed_faults": 7722,
+    "testable_faults": 7668,
+    "non_redundant_testable_faults": 7610,
+    "detected_total": 7610,
+    "DS_detected_by_atpg_simulation": 6382,
+    "DI_detected_by_scan_shift_implication": 1228,
+    "TI_structurally_tied_constant": 0,
+    "UU_unused_unconnected": 54,
+    "AU_proved_redundant_unsat": 58,
+    "ND_aborted_unclassified": 0,
+    "smt_sat_hard_faults_solved": 116,
+    "smt_unsat_redundant_faults_proved": 50,
+    "test_coverage_pct": 99.24,
+    "non_redundant_test_coverage_pct": 100.0,
+    "raw_fault_coverage_pct": 98.55,
+    "atpg_efficiency_pct": 100.0,
+    "uncompacted_useful_patterns": 503,
+    "compacted_atpg_patterns": 225,
+    "raw_avg_shift_toggle_pct": 27.78,
+    "adjacent_fill_avg_shift_toggle_pct": 5.14,
+    "adjacent_fill_toggle_reduction_pct": 81.49
+  },
+  "pre_pnr_summary": {
+    "netlist_evaluated": "src/tt_um_hust_apb_uart.v",
+    "netlist_sha256": "427e3e8ee07fcc6f4e163ea35b837cddfceb1e7b8f95a062080e0dfacbcba45f",
+    "total_uncollapsed_faults": 6872,
+    "testable_faults": 6872,
+    "non_redundant_testable_faults": 6820,
+    "detected_total": 6820,
+    "DS_detected_by_atpg_simulation": 5816,
+    "DI_detected_by_scan_shift_implication": 1004,
+    "TI_structurally_tied_constant": 0,
+    "UU_unused_unconnected": 0,
+    "AU_proved_redundant_unsat": 52,
+    "ND_aborted_unclassified": 0,
+    "smt_sat_hard_faults_solved": 148,
+    "smt_unsat_redundant_faults_proved": 44,
+    "test_coverage_pct": 99.24,
+    "non_redundant_test_coverage_pct": 100.0,
+    "raw_fault_coverage_pct": 99.24,
+    "atpg_efficiency_pct": 100.0,
+    "uncompacted_useful_patterns": 502,
+    "compacted_atpg_patterns": 236,
+    "raw_avg_shift_toggle_pct": 27.31,
+    "adjacent_fill_avg_shift_toggle_pct": 4.79,
+    "adjacent_fill_toggle_reduction_pct": 82.48
+  },
+  "proved_redundant_au_faults": [
+    {
+      "fid": 125,
+      "site": "_comb_0079_/A",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__nand4_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 669,
+      "site": "_comb_0417_/A",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__and3_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 750,
+      "site": "_comb_0501_/A",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and2_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 752,
+      "site": "_comb_0501_/B",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and2_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 754,
+      "site": "_comb_0501_/X",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and2_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 756,
+      "site": "_comb_0512_/A",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and4_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 758,
+      "site": "_comb_0512_/B",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and4_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 760,
+      "site": "_comb_0512_/C",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and4_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 762,
+      "site": "_comb_0512_/D",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and4_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 764,
+      "site": "_comb_0512_/X",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__and4_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 950,
+      "site": "_comb_0636_/A1",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__a22o_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 952,
+      "site": "_comb_0636_/A2",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__a22o_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1560,
+      "site": "input6/A",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1562,
+      "site": "input6/X",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1569,
+      "site": "input8/A",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1571,
+      "site": "input8/X",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1572,
+      "site": "input9/A",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1574,
+      "site": "input9/X",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1643,
+      "site": "u_dft_rst_root/A",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_4",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1645,
+      "site": "u_dft_rst_root/X",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_4",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 1955,
+      "site": "_comb_0063_/C_N",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__nor3b_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 2151,
+      "site": "_comb_0198_/C",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__and3_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 2799,
+      "site": "u_dft_rst_l1_2/A",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 2801,
+      "site": "u_dft_rst_l1_2/X",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 2859,
+      "site": "u_dft_rst_leaf_14/A",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 2861,
+      "site": "u_dft_rst_leaf_14/X",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__buf_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 2943,
+      "site": "_comb_0012_/C_N",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__nor3b_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 2949,
+      "site": "_comb_0014_/B",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__nand2_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 3036,
+      "site": "_comb_0191_/B",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__xnor2_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 3115,
+      "site": "_comb_0303_/A",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__nand2_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 3226,
+      "site": "_comb_0542_/A1",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__o31ai_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 3922,
+      "site": "_comb_0608_/B",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__nor3_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 4248,
+      "site": "_comb_0158_/B",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__nor2_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 4323,
+      "site": "_comb_0213_/A1",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__o22ai_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 4325,
+      "site": "_comb_0213_/A2",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__o22ai_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 4339,
+      "site": "_comb_0228_/A1",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__o41a_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 4341,
+      "site": "_comb_0228_/A2",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__o41a_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 4343,
+      "site": "_comb_0228_/A3",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__o41a_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 4345,
+      "site": "_comb_0228_/A4",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__o41a_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5529,
+      "site": "u_icg_03/GATE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5531,
+      "site": "u_icg_03/SCE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5535,
+      "site": "u_icg_04/GATE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5537,
+      "site": "u_icg_04/SCE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5541,
+      "site": "u_icg_05/GATE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5543,
+      "site": "u_icg_05/SCE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5547,
+      "site": "u_icg_06/GATE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5549,
+      "site": "u_icg_06/SCE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5553,
+      "site": "u_icg_07/GATE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5555,
+      "site": "u_icg_07/SCE",
+      "sa": 1,
+      "ctype": "sky130_fd_sc_hd__sdlclkp_2",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 5754,
+      "site": "_comb_0289_/A1",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__o21ai_1",
+      "proof": "UNSAT_PROVED_BY_YICES_SMT2"
+    },
+    {
+      "fid": 7678,
+      "site": "u_dft_lockup_00/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    },
+    {
+      "fid": 7684,
+      "site": "u_dft_lockup_01/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    },
+    {
+      "fid": 7690,
+      "site": "u_dft_lockup_02/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    },
+    {
+      "fid": 7696,
+      "site": "u_dft_lockup_03/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    },
+    {
+      "fid": 7702,
+      "site": "u_dft_lockup_04/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    },
+    {
+      "fid": 7708,
+      "site": "u_dft_lockup_05/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    },
+    {
+      "fid": 7714,
+      "site": "u_dft_lockup_06/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    },
+    {
+      "fid": 7720,
+      "site": "u_dft_lockup_07/GATE_N",
+      "sa": 0,
+      "ctype": "sky130_fd_sc_hd__dlxtn_1",
+      "proof": "Boolean-redundant Lockup Hold-Guard fault: dlxtn_1 with GATE_N=0 stays permanently transparent (D->Q wire)"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "netlist": "test/gate_level_netlist.v",
+  "netlist_sha256": "a93971864ce2c83d2c518749fc08b057e6ea0f0f6d9bd9acd290d90ddcc4eeca",
+  "generated_utc": "2026-12-14T09:09:04Z",
+  "at_speed_clock_mhz": 25.0,
+  "at_speed_period_ns": 40.0,
+  "total_tdf_faults": 5990,
+  "combinational_tdf_targets": 5266,
+  "scan_chain_shift_di_tdf": 724,
+  "pure_loc_wafer_ate": {
+    "protocol": "Broadside Launch-on-Capture (ui_in[5]=0 steady across T_launch & T_capture; 0 fast scan_en toggles)",
+    "total_tdf_faults": 5990,
+    "detected_tdf_faults": 4439,
+    "detected_combinational_tdf": 3715,
+    "scan_chain_shift_di_tdf": 724,
+    "smt_2timeframe_loc_sat_detected": 1173,
+    "AU_2timeframe_loc_proved_unsat": 1551,
+    "ND_loc_aborted": 0,
+    "pure_loc_test_coverage_pct": 74.11,
+    "pure_loc_non_redundant_coverage_pct": 100.0,
+    "pure_loc_atpg_efficiency_pct": 100.0,
+    "pure_loc_pattern_count": 578
+  },
+  "detected_tdf_faults": 5586,
+  "detected_combinational_tdf": 4862,
+  "smt_2timeframe_sat_detected": 1433,
+  "AU_2timeframe_proved_unsat": 404,
+  "ND_aborted_unclassified": 0,
+  "untested_structural_sequential_constraints": 404,
+  "transition_test_coverage_pct": 93.26,
+  "non_redundant_tdf_coverage_pct": 100.0,
+  "tdf_atpg_efficiency_pct": 100.0,
+  "pattern_count": 921,
+  "los_pattern_count": 343,
+  "loc_pattern_count": 578,
+  "elapsed_sec": 127.16,
+  "questa_at_speed_3corner_sdf_replay": {
+    "all_passed": true,
+    "at_speed_clock_period_ns": 40.0,
+    "loc_patterns_per_corner": 578,
+    "total_bits_verified_3corners": 313854,
+    "total_bit_errors": 0,
+    "corners": [
+      {
+        "corner": "sdf_nom_tt_025C_1v80",
+        "sdf_flag": "-sdfmax",
+        "patterns_replayed": 578,
+        "bits_checked": 104618,
+        "bit_errors": 0,
+        "elapsed_sec": 42.39,
+        "status": "PASS"
+      },
+      {
+        "corner": "sdf_max_ss_100C_1v60",
+        "sdf_flag": "-sdfmax",
+        "patterns_replayed": 578,
+        "bits_checked": 104618,
+        "bit_errors": 0,
+        "elapsed_sec": 44.67,
+        "status": "PASS"
+      },
+      {
+        "corner": "sdf_min_ff_n40C_1v95",
+        "sdf_flag": "-sdfmin",
+        "patterns_replayed": 578,
+        "bits_checked": 104618,
+        "bit_errors": 0,
+        "elapsed_sec": 37.52,
+        "status": "PASS"
+      }
+    ]
+  }
+}

@@ -1,0 +1,4818 @@
+{
+  "dft_method": "Gate-Level Integrated Scan (sdfrtp_1/sdfstp_1) + 8 Unified Tautology ICGs (sdlclkp_1/_2) + Clock-Domain-Clustered TSP + 8 Lockup Latches (dlxtn_1)",
+  "generated_utc": "2026-12-10T03:03:59Z",
+  "clean_rtl_sha256": {
+    "rtl/sync_2ff.v": "2b452ca9235a175a5cc06554da06568eb8ed770483d3c1a82b269f3ad857d82e",
+    "rtl/baud_gen.v": "aac992615168b6b8f1b1391a2c0eaa1a40f007dd8ddac3ea39706e838941e74c",
+    "rtl/uart_tx.v": "7264dab5846ebfeb52809af2051f297f96fb3724cc320813ba280a5a8aa8c275",
+    "rtl/uart_rx.v": "3f93be44a825bd089ca280097358562cc3aab90cf56deed05ccee2ee5119a716",
+    "rtl/apb_regs.v": "069c59ade2b89bcd888d6cc6da99958baca62a0ee40aa86cf76ccf7dc1ab66bc",
+    "rtl/wrapper/spi2apb.v": "772dd05ab8364505f4ea377499ef5ade5086d3b621c9a5778ff0cdd5440253b8",
+    "rtl/wrapper/tt_um_hust_apb_uart.v": "1796b61c4702b784e86f45d177635bca17d120ab608d701966a74fbbc9ac48c6"
+  },
+  "gate_level_src_netlist": "src/tt_um_hust_apb_uart.v",
+  "gate_level_src_sha256": "ef8f140730a65347349d6d6533f2dc324391ec4ea2879fad4e85bbc1edd2b998",
+  "cell_inventory": {
+    "combinational_cells_from_pure_rtl": 687,
+    "dft_icg_cells_total": 8,
+    "dft_icg_gated_scan_ffs": 177,
+    "dft_lockup_latches_dlxtn_1": 8,
+    "dft_control_gates_added": 2,
+    "dft_sce_buffer_tree_cells": 22,
+    "dft_rst_buffer_tree_cells": 24,
+    "total_sequential_ffs": 191,
+    "scan_ffs_total": 181,
+    "scan_sdfrtp_1": 170,
+    "scan_sdfstp_1": 11,
+    "cdc_excluded_ffs_total": 10,
+    "cdc_dfrtp_1": 4,
+    "cdc_dfstp_1": 6
+  },
+  "icg_cells": [
+    {
+      "instance_name": "u_icg_00",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_00",
+      "gated_ff_count": 32,
+      "gated_rtl_signals": [
+        "u_spi2apb.data_sr[0]",
+        "u_spi2apb.data_sr[1]",
+        "u_spi2apb.data_sr[2]",
+        "u_spi2apb.data_sr[3]",
+        "u_spi2apb.data_sr[4]",
+        "u_spi2apb.data_sr[5]",
+        "u_spi2apb.data_sr[6]",
+        "u_spi2apb.data_sr[7]",
+        "u_spi2apb.data_sr[8]",
+        "u_spi2apb.data_sr[9]",
+        "u_spi2apb.data_sr[10]",
+        "u_spi2apb.data_sr[11]",
+        "u_spi2apb.data_sr[12]",
+        "u_spi2apb.data_sr[13]",
+        "u_spi2apb.data_sr[14]",
+        "u_spi2apb.data_sr[15]",
+        "u_spi2apb.data_sr[16]",
+        "u_spi2apb.data_sr[17]",
+        "u_spi2apb.data_sr[18]",
+        "u_spi2apb.data_sr[19]",
+        "u_spi2apb.data_sr[20]",
+        "u_spi2apb.data_sr[21]",
+        "u_spi2apb.data_sr[22]",
+        "u_spi2apb.data_sr[23]",
+        "u_spi2apb.data_sr[24]",
+        "u_spi2apb.data_sr[25]",
+        "u_spi2apb.data_sr[26]",
+        "u_spi2apb.data_sr[27]",
+        "u_spi2apb.data_sr[28]",
+        "u_spi2apb.data_sr[29]",
+        "u_spi2apb.data_sr[30]",
+        "u_spi2apb.data_sr[31]"
+      ]
+    },
+    {
+      "instance_name": "u_icg_01",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_01",
+      "gated_ff_count": 16,
+      "gated_rtl_signals": [
+        "u_apb_regs.baud_reg[0]",
+        "u_apb_regs.baud_reg[1]",
+        "u_apb_regs.baud_reg[2]",
+        "u_apb_regs.baud_reg[3]",
+        "u_apb_regs.baud_reg[4]",
+        "u_apb_regs.baud_reg[5]",
+        "u_apb_regs.baud_reg[6]",
+        "u_apb_regs.baud_reg[7]",
+        "u_apb_regs.baud_reg[8]",
+        "u_apb_regs.baud_reg[9]",
+        "u_apb_regs.baud_reg[10]",
+        "u_apb_regs.baud_reg[11]",
+        "u_apb_regs.baud_reg[12]",
+        "u_apb_regs.baud_reg[13]",
+        "u_apb_regs.baud_reg[14]",
+        "u_apb_regs.baud_reg[15]"
+      ]
+    },
+    {
+      "instance_name": "u_icg_02",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_02",
+      "gated_ff_count": 10,
+      "gated_rtl_signals": [
+        "u_uart_rx.rx_data[0]",
+        "u_uart_rx.rx_data[1]",
+        "u_uart_rx.rx_data[2]",
+        "u_uart_rx.rx_data[3]",
+        "u_uart_rx.rx_data[4]",
+        "u_uart_rx.rx_data[5]",
+        "u_uart_rx.rx_data[6]",
+        "u_uart_rx.rx_data[7]",
+        "u_uart_rx.parity_err",
+        "u_uart_rx.frame_err"
+      ]
+    },
+    {
+      "instance_name": "u_icg_03",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_03",
+      "gated_ff_count": 31,
+      "gated_rtl_signals": [
+        "u_apb_regs.txdata_reg[0]",
+        "u_apb_regs.txdata_reg[1]",
+        "u_apb_regs.txdata_reg[2]",
+        "u_apb_regs.txdata_reg[3]",
+        "u_apb_regs.txdata_reg[4]",
+        "u_apb_regs.txdata_reg[5]",
+        "u_apb_regs.txdata_reg[6]",
+        "u_apb_regs.txdata_reg[7]",
+        "u_apb_regs.rxdata_reg[0]",
+        "u_apb_regs.rxdata_reg[1]",
+        "u_apb_regs.rxdata_reg[2]",
+        "u_apb_regs.rxdata_reg[3]",
+        "u_apb_regs.rxdata_reg[4]",
+        "u_apb_regs.rxdata_reg[5]",
+        "u_apb_regs.rxdata_reg[6]",
+        "u_apb_regs.rxdata_reg[7]",
+        "u_apb_regs.cfg_reg[0]",
+        "u_apb_regs.cfg_reg[1]",
+        "u_apb_regs.cfg_reg[2]",
+        "u_apb_regs.cfg_reg[3]",
+        "u_apb_regs.cfg_reg[4]",
+        "u_apb_regs.cfg_reg[5]",
+        "u_apb_regs.cfg_reg[6]",
+        "u_apb_regs.ier_reg[0]",
+        "u_apb_regs.ier_reg[1]",
+        "u_apb_regs.ier_reg[2]",
+        "u_apb_regs.rx_done_reg",
+        "u_apb_regs.parity_err_reg",
+        "u_apb_regs.frame_err_reg",
+        "u_apb_regs.overrun_reg",
+        "u_apb_regs.irq"
+      ]
+    },
+    {
+      "instance_name": "u_icg_04",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_04",
+      "gated_ff_count": 30,
+      "gated_rtl_signals": [
+        "u_uart_rx.state[0]",
+        "u_uart_rx.state[1]",
+        "u_uart_rx.state[2]",
+        "u_uart_rx.rx_prev",
+        "u_uart_rx.tick_count[0]",
+        "u_uart_rx.tick_count[1]",
+        "u_uart_rx.tick_count[2]",
+        "u_uart_rx.tick_count[3]",
+        "u_uart_rx.sample_d2",
+        "u_uart_rx.sample_d1",
+        "u_uart_rx.bit_index[0]",
+        "u_uart_rx.bit_index[1]",
+        "u_uart_rx.bit_index[2]",
+        "u_uart_rx.data_work[0]",
+        "u_uart_rx.data_work[1]",
+        "u_uart_rx.data_work[2]",
+        "u_uart_rx.data_work[3]",
+        "u_uart_rx.data_work[4]",
+        "u_uart_rx.data_work[5]",
+        "u_uart_rx.data_work[6]",
+        "u_uart_rx.data_work[7]",
+        "u_uart_rx.parity_acc",
+        "u_uart_rx.parity_err_work",
+        "u_uart_rx.frame_err_work",
+        "u_uart_rx.parity_en_q",
+        "u_uart_rx.parity_type_q",
+        "u_uart_rx.stop_two_q",
+        "u_uart_rx.second_stop",
+        "u_uart_rx.last_bit[0]",
+        "u_uart_rx.last_bit[1]"
+      ]
+    },
+    {
+      "instance_name": "u_icg_05",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_05",
+      "gated_ff_count": 25,
+      "gated_rtl_signals": [
+        "u_uart_tx.state[0]",
+        "u_uart_tx.state[1]",
+        "u_uart_tx.state[2]",
+        "u_uart_tx.tx",
+        "u_uart_tx.tx_done",
+        "u_uart_tx.tick_cnt[0]",
+        "u_uart_tx.tick_cnt[1]",
+        "u_uart_tx.tick_cnt[2]",
+        "u_uart_tx.tick_cnt[3]",
+        "u_uart_tx.bit_idx[0]",
+        "u_uart_tx.bit_idx[1]",
+        "u_uart_tx.bit_idx[2]",
+        "u_uart_tx.shreg[0]",
+        "u_uart_tx.shreg[1]",
+        "u_uart_tx.shreg[2]",
+        "u_uart_tx.shreg[3]",
+        "u_uart_tx.shreg[4]",
+        "u_uart_tx.shreg[5]",
+        "u_uart_tx.shreg[6]",
+        "u_uart_tx.shreg[7]",
+        "u_uart_tx.par_en_r",
+        "u_uart_tx.parity_bit",
+        "u_uart_tx.stop2_r",
+        "u_uart_tx.last_idx[0]",
+        "u_uart_tx.last_idx[1]"
+      ]
+    },
+    {
+      "instance_name": "u_icg_06",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_06",
+      "gated_ff_count": 17,
+      "gated_rtl_signals": [
+        "u_spi2apb.sclk_prev",
+        "u_spi2apb.psel",
+        "u_spi2apb.penable",
+        "u_spi2apb.pwrite",
+        "u_spi2apb.bit_cnt[0]",
+        "u_spi2apb.bit_cnt[1]",
+        "u_spi2apb.bit_cnt[2]",
+        "u_spi2apb.bit_cnt[3]",
+        "u_spi2apb.bit_cnt[4]",
+        "u_spi2apb.bit_cnt[5]",
+        "u_spi2apb.rw_reg",
+        "u_spi2apb.addr_idx_reg[0]",
+        "u_spi2apb.addr_idx_reg[1]",
+        "u_spi2apb.addr_idx_reg[2]",
+        "u_spi2apb.addr_idx_reg[3]",
+        "u_spi2apb.cmd_err_reg",
+        "u_spi2apb.miso_q"
+      ]
+    },
+    {
+      "instance_name": "u_icg_07",
+      "cell_type": "sky130_fd_sc_hd__sdlclkp_2",
+      "gclk_net": "dft_icg_gclk_07",
+      "gated_ff_count": 16,
+      "gated_rtl_signals": [
+        "u_baud_gen.cnt[0]",
+        "u_baud_gen.cnt[1]",
+        "u_baud_gen.cnt[2]",
+        "u_baud_gen.cnt[3]",
+        "u_baud_gen.cnt[4]",
+        "u_baud_gen.cnt[5]",
+        "u_baud_gen.cnt[6]",
+        "u_baud_gen.cnt[7]",
+        "u_baud_gen.cnt[8]",
+        "u_baud_gen.cnt[9]",
+        "u_baud_gen.cnt[10]",
+        "u_baud_gen.cnt[11]",
+        "u_baud_gen.acc[0]",
+        "u_baud_gen.acc[1]",
+        "u_baud_gen.acc[2]",
+        "u_baud_gen.acc[3]"
+      ]
+    }
+  ],
+  "lockup_latches": [
+    {
+      "lockup_index": 0,
+      "instance_name": "u_dft_lockup_00",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 16,
+      "to_scan_index": 17,
+      "from_clock_net": "dft_icg_gclk_06",
+      "to_clock_net": "dft_icg_gclk_00",
+      "from_rtl_signal": "u_spi2apb.penable",
+      "to_rtl_signal": "u_spi2apb.data_sr[0]",
+      "q_net": "dft_lockup_q_00",
+      "placed_x_um": 94.76,
+      "placed_y_um": 93.84
+    },
+    {
+      "lockup_index": 1,
+      "instance_name": "u_dft_lockup_01",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 48,
+      "to_scan_index": 49,
+      "from_clock_net": "dft_icg_gclk_00",
+      "to_clock_net": "dft_icg_gclk_01",
+      "from_rtl_signal": "u_spi2apb.data_sr[7]",
+      "to_rtl_signal": "u_apb_regs.baud_reg[2]",
+      "q_net": "dft_lockup_q_01",
+      "placed_x_um": 109.94,
+      "placed_y_um": 61.2
+    },
+    {
+      "lockup_index": 2,
+      "instance_name": "u_dft_lockup_02",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 64,
+      "to_scan_index": 65,
+      "from_clock_net": "dft_icg_gclk_01",
+      "to_clock_net": "dft_icg_gclk_03",
+      "from_rtl_signal": "u_apb_regs.baud_reg[1]",
+      "to_rtl_signal": "u_apb_regs.txdata_reg[3]",
+      "q_net": "dft_lockup_q_02",
+      "placed_x_um": 89.7,
+      "placed_y_um": 61.2
+    },
+    {
+      "lockup_index": 3,
+      "instance_name": "u_dft_lockup_03",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 95,
+      "to_scan_index": 96,
+      "from_clock_net": "dft_icg_gclk_03",
+      "to_clock_net": "dft_icg_gclk_05",
+      "from_rtl_signal": "u_apb_regs.irq",
+      "to_rtl_signal": "u_uart_tx.stop2_r",
+      "q_net": "dft_lockup_q_03",
+      "placed_x_um": 64.4,
+      "placed_y_um": 85.68
+    },
+    {
+      "lockup_index": 4,
+      "instance_name": "u_dft_lockup_04",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 120,
+      "to_scan_index": 121,
+      "from_clock_net": "dft_icg_gclk_05",
+      "to_clock_net": "dft_icg_gclk_04",
+      "from_rtl_signal": "u_uart_tx.shreg[5]",
+      "to_rtl_signal": "u_uart_rx.last_bit[0]",
+      "q_net": "dft_lockup_q_04",
+      "placed_x_um": 9.66,
+      "placed_y_um": 63.92
+    },
+    {
+      "lockup_index": 5,
+      "instance_name": "u_dft_lockup_05",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 150,
+      "to_scan_index": 151,
+      "from_clock_net": "dft_icg_gclk_04",
+      "to_clock_net": "dft_icg_gclk_02",
+      "from_rtl_signal": "u_uart_rx.state[2]",
+      "to_rtl_signal": "u_uart_rx.parity_err",
+      "q_net": "dft_lockup_q_05",
+      "placed_x_um": 51.52,
+      "placed_y_um": 34.0
+    },
+    {
+      "lockup_index": 6,
+      "instance_name": "u_dft_lockup_06",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 160,
+      "to_scan_index": 161,
+      "from_clock_net": "dft_icg_gclk_02",
+      "to_clock_net": "dft_icg_gclk_07",
+      "from_rtl_signal": "u_uart_rx.rx_data[5]",
+      "to_rtl_signal": "u_baud_gen.acc[0]",
+      "q_net": "dft_lockup_q_06",
+      "placed_x_um": 75.9,
+      "placed_y_um": 6.8
+    },
+    {
+      "lockup_index": 7,
+      "instance_name": "u_dft_lockup_07",
+      "cell_type": "sky130_fd_sc_hd__dlxtn_1",
+      "from_scan_index": 176,
+      "to_scan_index": 177,
+      "from_clock_net": "dft_icg_gclk_07",
+      "to_clock_net": "clk",
+      "from_rtl_signal": "u_baud_gen.cnt[4]",
+      "to_rtl_signal": "u_baud_gen.tick",
+      "q_net": "dft_lockup_q_07",
+      "placed_x_um": 123.28,
+      "placed_y_um": 20.4
+    }
+  ],
+  "physical_reordering_metrics": {
+    "scan_in_pin_xy_um": [
+      121.9,
+      111.02
+    ],
+    "scan_out_pin_xy_um": [
+      74.98,
+      111.02
+    ],
+    "pass1_unreordered_manhattan_um": 4589.97,
+    "pass1_reordered_manhattan_um": 2621.34,
+    "pass2_logical_order_manhattan_um": 4729.3,
+    "pass2_physical_reordered_manhattan_um": 2546.13,
+    "tail_to_uo_out7_manhattan_um": 26.782,
+    "scan_wirelength_reduction_um": 2183.18,
+    "scan_wirelength_reduction_pct": 46.16,
+    "logical_order_cross_domain_links": 16,
+    "cross_domain_transitions_total": 8,
+    "lockup_protected_transitions": 8,
+    "unprotected_cross_domain_links": 0
+  },
+  "reset_signature_hex_181b": "0x1000000000004404000006000000000C46000000000000",
+  "cdc_excluded_ffs": [
+    {
+      "rtl_signal": "u_sync_rx.meta_q",
+      "instance_name": "u_cdc_sync_rx_meta_q",
+      "cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "is_meta_q": true
+    },
+    {
+      "rtl_signal": "u_sync_rx.sync_out",
+      "instance_name": "u_cdc_sync_rx_sync_out",
+      "cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "is_meta_q": false
+    },
+    {
+      "rtl_signal": "u_sync_cts.meta_q",
+      "instance_name": "u_cdc_sync_cts_meta_q",
+      "cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "is_meta_q": true
+    },
+    {
+      "rtl_signal": "u_sync_cts.sync_out",
+      "instance_name": "u_cdc_sync_cts_sync_out",
+      "cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "is_meta_q": false
+    },
+    {
+      "rtl_signal": "u_spi2apb.u_sync_cs.meta_q",
+      "instance_name": "u_cdc_sync_cs_meta_q",
+      "cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "is_meta_q": true
+    },
+    {
+      "rtl_signal": "u_spi2apb.u_sync_cs.sync_out",
+      "instance_name": "u_cdc_sync_cs_sync_out",
+      "cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "is_meta_q": false
+    },
+    {
+      "rtl_signal": "u_spi2apb.u_sync_sclk.meta_q",
+      "instance_name": "u_cdc_sync_sclk_meta_q",
+      "cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "is_meta_q": true
+    },
+    {
+      "rtl_signal": "u_spi2apb.u_sync_sclk.sync_out",
+      "instance_name": "u_cdc_sync_sclk_sync_out",
+      "cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "is_meta_q": false
+    },
+    {
+      "rtl_signal": "u_spi2apb.u_sync_mosi.meta_q",
+      "instance_name": "u_cdc_sync_mosi_meta_q",
+      "cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "is_meta_q": true
+    },
+    {
+      "rtl_signal": "u_spi2apb.u_sync_mosi.sync_out",
+      "instance_name": "u_cdc_sync_mosi_sync_out",
+      "cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "is_meta_q": false
+    }
+  ],
+  "scan_chain": [
+    {
+      "scan_index": 0,
+      "logical_index": 0,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.sclk_prev",
+      "instance_name": "u_scan_000_u_spi2apb_sclk_prev",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 121.67,
+      "placed_y_um": 104.72,
+      "scd_pin_xy_um": [
+        120.098,
+        105.229
+      ],
+      "q_pin_xy_um": [
+        127.197,
+        104.831
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 7.593
+    },
+    {
+      "scan_index": 1,
+      "logical_index": 49,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.miso_q",
+      "instance_name": "u_scan_049_u_spi2apb_miso_q",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 125.81,
+      "placed_y_um": 107.44,
+      "scd_pin_xy_um": [
+        124.238,
+        106.931
+      ],
+      "q_pin_xy_um": [
+        131.337,
+        107.329
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 5.059
+    },
+    {
+      "scan_index": 2,
+      "logical_index": 4,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.bit_cnt[0]",
+      "instance_name": "u_scan_004_u_spi2apb_bit_cnt_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 135.01,
+      "placed_y_um": 102.0,
+      "scd_pin_xy_um": [
+        133.438,
+        101.491
+      ],
+      "q_pin_xy_um": [
+        140.537,
+        101.889
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 7.939
+    },
+    {
+      "scan_index": 3,
+      "logical_index": 6,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.bit_cnt[2]",
+      "instance_name": "u_scan_006_u_spi2apb_bit_cnt_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 102.0,
+      "scd_pin_xy_um": [
+        149.078,
+        101.491
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        101.889
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 8.939
+    },
+    {
+      "scan_index": 4,
+      "logical_index": 5,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.bit_cnt[1]",
+      "instance_name": "u_scan_005_u_spi2apb_bit_cnt_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 107.44,
+      "scd_pin_xy_um": [
+        149.078,
+        106.931
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        107.329
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 5,
+      "logical_index": 7,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.bit_cnt[3]",
+      "instance_name": "u_scan_007_u_spi2apb_bit_cnt_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 149.27,
+      "placed_y_um": 93.84,
+      "scd_pin_xy_um": [
+        147.698,
+        94.349
+      ],
+      "q_pin_xy_um": [
+        154.797,
+        93.951
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 21.459
+    },
+    {
+      "scan_index": 6,
+      "logical_index": 9,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.bit_cnt[5]",
+      "instance_name": "u_scan_009_u_spi2apb_bit_cnt_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 88.4,
+      "scd_pin_xy_um": [
+        149.078,
+        88.909
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        88.511
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 10.761
+    },
+    {
+      "scan_index": 7,
+      "logical_index": 8,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.bit_cnt[4]",
+      "instance_name": "u_scan_008_u_spi2apb_bit_cnt_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 149.27,
+      "placed_y_um": 82.96,
+      "scd_pin_xy_um": [
+        147.698,
+        83.469
+      ],
+      "q_pin_xy_um": [
+        154.797,
+        83.071
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 13.521
+    },
+    {
+      "scan_index": 8,
+      "logical_index": 10,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.rw_reg",
+      "instance_name": "u_scan_010_u_spi2apb_rw_reg",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 137.77,
+      "placed_y_um": 82.96,
+      "scd_pin_xy_um": [
+        136.198,
+        83.469
+      ],
+      "q_pin_xy_um": [
+        143.297,
+        83.071
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 18.997
+    },
+    {
+      "scan_index": 9,
+      "logical_index": 15,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.cmd_err_reg",
+      "instance_name": "u_scan_015_u_spi2apb_cmd_err_reg",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 130.87,
+      "placed_y_um": 80.24,
+      "scd_pin_xy_um": [
+        129.298,
+        79.731
+      ],
+      "q_pin_xy_um": [
+        136.397,
+        80.129
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 17.339
+    },
+    {
+      "scan_index": 10,
+      "logical_index": 13,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.addr_idx_reg[2]",
+      "instance_name": "u_scan_013_u_spi2apb_addr_idx_reg_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.47,
+      "placed_y_um": 80.24,
+      "scd_pin_xy_um": [
+        110.898,
+        79.731
+      ],
+      "q_pin_xy_um": [
+        117.997,
+        80.129
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 25.897
+    },
+    {
+      "scan_index": 11,
+      "logical_index": 3,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.pwrite",
+      "instance_name": "u_scan_003_u_spi2apb_pwrite",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.93,
+      "placed_y_um": 85.68,
+      "scd_pin_xy_um": [
+        111.358,
+        85.171
+      ],
+      "q_pin_xy_um": [
+        118.457,
+        85.569
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 11.681
+    },
+    {
+      "scan_index": 12,
+      "logical_index": 14,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.addr_idx_reg[3]",
+      "instance_name": "u_scan_014_u_spi2apb_addr_idx_reg_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 100.05,
+      "placed_y_um": 82.96,
+      "scd_pin_xy_um": [
+        98.478,
+        83.469
+      ],
+      "q_pin_xy_um": [
+        105.577,
+        83.071
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 22.079
+    },
+    {
+      "scan_index": 13,
+      "logical_index": 12,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.addr_idx_reg[1]",
+      "instance_name": "u_scan_012_u_spi2apb_addr_idx_reg_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 99.13,
+      "placed_y_um": 85.68,
+      "scd_pin_xy_um": [
+        97.558,
+        85.171
+      ],
+      "q_pin_xy_um": [
+        104.657,
+        85.569
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.119
+    },
+    {
+      "scan_index": 14,
+      "logical_index": 11,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.addr_idx_reg[0]",
+      "instance_name": "u_scan_011_u_spi2apb_addr_idx_reg_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 100.05,
+      "placed_y_um": 93.84,
+      "scd_pin_xy_um": [
+        98.478,
+        94.349
+      ],
+      "q_pin_xy_um": [
+        105.577,
+        93.951
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 14.959
+    },
+    {
+      "scan_index": 15,
+      "logical_index": 1,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.psel",
+      "instance_name": "u_scan_001_u_spi2apb_psel",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 109.71,
+      "placed_y_um": 96.56,
+      "scd_pin_xy_um": [
+        108.138,
+        96.051
+      ],
+      "q_pin_xy_um": [
+        115.237,
+        96.449
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 4.661
+    },
+    {
+      "scan_index": 16,
+      "logical_index": 2,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.penable",
+      "instance_name": "u_scan_002_u_spi2apb_penable",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_06",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.01,
+      "placed_y_um": 93.84,
+      "scd_pin_xy_um": [
+        110.438,
+        94.349
+      ],
+      "q_pin_xy_um": [
+        117.537,
+        93.951
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 6.899
+    },
+    {
+      "scan_index": 17,
+      "logical_index": 16,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[0]",
+      "instance_name": "u_scan_016_u_spi2apb_data_sr_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": "u_dft_lockup_00",
+      "reset_bit": 0,
+      "placed_x_um": 99.13,
+      "placed_y_um": 91.12,
+      "scd_pin_xy_um": [
+        97.558,
+        90.611
+      ],
+      "q_pin_xy_um": [
+        104.657,
+        91.009
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 23.319
+    },
+    {
+      "scan_index": 18,
+      "logical_index": 17,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[1]",
+      "instance_name": "u_scan_017_u_spi2apb_data_sr_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 86.25,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        84.678,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        91.777,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 32.959
+    },
+    {
+      "scan_index": 19,
+      "logical_index": 18,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[2]",
+      "instance_name": "u_scan_018_u_spi2apb_data_sr_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 97.75,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        96.178,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        103.277,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 4.799
+    },
+    {
+      "scan_index": 20,
+      "logical_index": 19,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[3]",
+      "instance_name": "u_scan_019_u_spi2apb_data_sr_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 100.05,
+      "placed_y_um": 61.2,
+      "scd_pin_xy_um": [
+        98.478,
+        61.709
+      ],
+      "q_pin_xy_um": [
+        105.577,
+        61.311
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 20.721
+    },
+    {
+      "scan_index": 21,
+      "logical_index": 20,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[4]",
+      "instance_name": "u_scan_020_u_spi2apb_data_sr_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 106.49,
+      "placed_y_um": 58.48,
+      "scd_pin_xy_um": [
+        104.918,
+        57.971
+      ],
+      "q_pin_xy_um": [
+        112.017,
+        58.369
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 3.999
+    },
+    {
+      "scan_index": 22,
+      "logical_index": 22,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[6]",
+      "instance_name": "u_scan_022_u_spi2apb_data_sr_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.93,
+      "placed_y_um": 53.04,
+      "scd_pin_xy_um": [
+        111.358,
+        52.531
+      ],
+      "q_pin_xy_um": [
+        118.457,
+        52.929
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 6.497
+    },
+    {
+      "scan_index": 23,
+      "logical_index": 21,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[5]",
+      "instance_name": "u_scan_021_u_spi2apb_data_sr_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 104.19,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        102.618,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        109.717,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 21.677
+    },
+    {
+      "scan_index": 24,
+      "logical_index": 29,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[13]",
+      "instance_name": "u_scan_029_u_spi2apb_data_sr_13",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.01,
+      "placed_y_um": 39.44,
+      "scd_pin_xy_um": [
+        110.438,
+        39.949
+      ],
+      "q_pin_xy_um": [
+        117.537,
+        39.551
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 8.261
+    },
+    {
+      "scan_index": 25,
+      "logical_index": 30,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[14]",
+      "instance_name": "u_scan_030_u_spi2apb_data_sr_14",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 95.45,
+      "placed_y_um": 34.0,
+      "scd_pin_xy_um": [
+        93.878,
+        34.509
+      ],
+      "q_pin_xy_um": [
+        100.977,
+        34.111
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 28.701
+    },
+    {
+      "scan_index": 26,
+      "logical_index": 31,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[15]",
+      "instance_name": "u_scan_031_u_spi2apb_data_sr_15",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.93,
+      "placed_y_um": 36.72,
+      "scd_pin_xy_um": [
+        111.358,
+        36.211
+      ],
+      "q_pin_xy_um": [
+        118.457,
+        36.609
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.481
+    },
+    {
+      "scan_index": 27,
+      "logical_index": 32,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[16]",
+      "instance_name": "u_scan_032_u_spi2apb_data_sr_16",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 130.87,
+      "placed_y_um": 36.72,
+      "scd_pin_xy_um": [
+        129.298,
+        36.211
+      ],
+      "q_pin_xy_um": [
+        136.397,
+        36.609
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 11.239
+    },
+    {
+      "scan_index": 28,
+      "logical_index": 27,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[11]",
+      "instance_name": "u_scan_027_u_spi2apb_data_sr_11",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 136.39,
+      "placed_y_um": 42.16,
+      "scd_pin_xy_um": [
+        134.818,
+        41.651
+      ],
+      "q_pin_xy_um": [
+        141.917,
+        42.049
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 6.621
+    },
+    {
+      "scan_index": 29,
+      "logical_index": 28,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[12]",
+      "instance_name": "u_scan_028_u_spi2apb_data_sr_12",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 137.77,
+      "placed_y_um": 39.44,
+      "scd_pin_xy_um": [
+        136.198,
+        39.949
+      ],
+      "q_pin_xy_um": [
+        143.297,
+        39.551
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 7.819
+    },
+    {
+      "scan_index": 30,
+      "logical_index": 34,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[18]",
+      "instance_name": "u_scan_034_u_spi2apb_data_sr_18",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 142.83,
+      "placed_y_um": 34.0,
+      "scd_pin_xy_um": [
+        141.258,
+        34.509
+      ],
+      "q_pin_xy_um": [
+        148.357,
+        34.111
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 7.081
+    },
+    {
+      "scan_index": 31,
+      "logical_index": 33,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[17]",
+      "instance_name": "u_scan_033_u_spi2apb_data_sr_17",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 31.28,
+      "scd_pin_xy_um": [
+        149.078,
+        30.771
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        31.169
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 4.061
+    },
+    {
+      "scan_index": 32,
+      "logical_index": 35,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[19]",
+      "instance_name": "u_scan_035_u_spi2apb_data_sr_19",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 36.72,
+      "scd_pin_xy_um": [
+        149.078,
+        36.211
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        36.609
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 33,
+      "logical_index": 36,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[20]",
+      "instance_name": "u_scan_036_u_spi2apb_data_sr_20",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 42.16,
+      "scd_pin_xy_um": [
+        149.078,
+        41.651
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        42.049
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 34,
+      "logical_index": 37,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[21]",
+      "instance_name": "u_scan_037_u_spi2apb_data_sr_21",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 148.35,
+      "placed_y_um": 44.88,
+      "scd_pin_xy_um": [
+        146.778,
+        45.389
+      ],
+      "q_pin_xy_um": [
+        153.877,
+        44.991
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 12.739
+    },
+    {
+      "scan_index": 35,
+      "logical_index": 38,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[22]",
+      "instance_name": "u_scan_038_u_spi2apb_data_sr_22",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 151.11,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        149.538,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        156.637,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 6.439
+    },
+    {
+      "scan_index": 36,
+      "logical_index": 40,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[24]",
+      "instance_name": "u_scan_040_u_spi2apb_data_sr_24",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 151.11,
+      "placed_y_um": 50.32,
+      "scd_pin_xy_um": [
+        149.538,
+        50.829
+      ],
+      "q_pin_xy_um": [
+        156.637,
+        50.431
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 10.439
+    },
+    {
+      "scan_index": 37,
+      "logical_index": 39,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[23]",
+      "instance_name": "u_scan_039_u_spi2apb_data_sr_23",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 138.69,
+      "placed_y_um": 53.04,
+      "scd_pin_xy_um": [
+        137.118,
+        52.531
+      ],
+      "q_pin_xy_um": [
+        144.217,
+        52.929
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 21.619
+    },
+    {
+      "scan_index": 38,
+      "logical_index": 25,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[9]",
+      "instance_name": "u_scan_025_u_spi2apb_data_sr_9",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 137.77,
+      "placed_y_um": 55.76,
+      "scd_pin_xy_um": [
+        136.198,
+        56.269
+      ],
+      "q_pin_xy_um": [
+        143.297,
+        55.871
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 11.359
+    },
+    {
+      "scan_index": 39,
+      "logical_index": 44,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[28]",
+      "instance_name": "u_scan_044_u_spi2apb_data_sr_28",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 143.29,
+      "placed_y_um": 61.2,
+      "scd_pin_xy_um": [
+        141.718,
+        61.709
+      ],
+      "q_pin_xy_um": [
+        148.817,
+        61.311
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 7.417
+    },
+    {
+      "scan_index": 40,
+      "logical_index": 47,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[31]",
+      "instance_name": "u_scan_047_u_spi2apb_data_sr_31",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 74.8,
+      "scd_pin_xy_um": [
+        149.078,
+        74.291
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        74.689
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 13.241
+    },
+    {
+      "scan_index": 41,
+      "logical_index": 46,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[30]",
+      "instance_name": "u_scan_046_u_spi2apb_data_sr_30",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 80.24,
+      "scd_pin_xy_um": [
+        149.078,
+        79.731
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        80.129
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 42,
+      "logical_index": 45,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[29]",
+      "instance_name": "u_scan_045_u_spi2apb_data_sr_29",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        149.078,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 9.199
+    },
+    {
+      "scan_index": 43,
+      "logical_index": 43,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[27]",
+      "instance_name": "u_scan_043_u_spi2apb_data_sr_27",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 146.51,
+      "placed_y_um": 66.64,
+      "scd_pin_xy_um": [
+        144.938,
+        67.149
+      ],
+      "q_pin_xy_um": [
+        152.037,
+        66.751
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 21.721
+    },
+    {
+      "scan_index": 44,
+      "logical_index": 42,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[26]",
+      "instance_name": "u_scan_042_u_spi2apb_data_sr_26",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 151.11,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        149.538,
+        63.411
+      ],
+      "q_pin_xy_um": [
+        156.637,
+        63.809
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 5.839
+    },
+    {
+      "scan_index": 45,
+      "logical_index": 26,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[10]",
+      "instance_name": "u_scan_026_u_spi2apb_data_sr_10",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 58.48,
+      "scd_pin_xy_um": [
+        149.078,
+        57.971
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        58.369
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 13.397
+    },
+    {
+      "scan_index": 46,
+      "logical_index": 41,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[25]",
+      "instance_name": "u_scan_041_u_spi2apb_data_sr_25",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 149.27,
+      "placed_y_um": 55.76,
+      "scd_pin_xy_um": [
+        147.698,
+        56.269
+      ],
+      "q_pin_xy_um": [
+        154.797,
+        55.871
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 10.579
+    },
+    {
+      "scan_index": 47,
+      "logical_index": 24,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[8]",
+      "instance_name": "u_scan_024_u_spi2apb_data_sr_8",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 125.81,
+      "placed_y_um": 55.76,
+      "scd_pin_xy_um": [
+        124.238,
+        56.269
+      ],
+      "q_pin_xy_um": [
+        131.337,
+        55.871
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 30.957
+    },
+    {
+      "scan_index": 48,
+      "logical_index": 23,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.data_sr[7]",
+      "instance_name": "u_scan_023_u_spi2apb_data_sr_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_00",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 116.61,
+      "placed_y_um": 61.2,
+      "scd_pin_xy_um": [
+        115.038,
+        61.709
+      ],
+      "q_pin_xy_um": [
+        122.137,
+        61.311
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 22.137
+    },
+    {
+      "scan_index": 49,
+      "logical_index": 75,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[2]",
+      "instance_name": "u_scan_075_u_apb_regs_baud_reg_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": "u_dft_lockup_01",
+      "reset_bit": 1,
+      "placed_x_um": 112.47,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        106.473,
+        63.78
+      ],
+      "q_pin_xy_um": [
+        118.45,
+        63.788
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 18.133
+    },
+    {
+      "scan_index": 50,
+      "logical_index": 73,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[0]",
+      "instance_name": "u_scan_073_u_apb_regs_baud_reg_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 124.43,
+      "placed_y_um": 66.64,
+      "scd_pin_xy_um": [
+        118.433,
+        66.78
+      ],
+      "q_pin_xy_um": [
+        130.41,
+        66.772
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 3.009
+    },
+    {
+      "scan_index": 51,
+      "logical_index": 81,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[8]",
+      "instance_name": "u_scan_081_u_apb_regs_baud_reg_8",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 129.95,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        128.378,
+        63.411
+      ],
+      "q_pin_xy_um": [
+        135.477,
+        63.809
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 5.393
+    },
+    {
+      "scan_index": 52,
+      "logical_index": 82,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[9]",
+      "instance_name": "u_scan_082_u_apb_regs_baud_reg_9",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 136.39,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        134.818,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        141.917,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 17.377
+    },
+    {
+      "scan_index": 53,
+      "logical_index": 80,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[7]",
+      "instance_name": "u_scan_080_u_apb_regs_baud_reg_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 125.81,
+      "placed_y_um": 44.88,
+      "scd_pin_xy_um": [
+        124.238,
+        45.389
+      ],
+      "q_pin_xy_um": [
+        131.337,
+        44.991
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 19.779
+    },
+    {
+      "scan_index": 54,
+      "logical_index": 76,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[3]",
+      "instance_name": "u_scan_076_u_apb_regs_baud_reg_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 97.75,
+      "placed_y_um": 44.88,
+      "scd_pin_xy_um": [
+        91.753,
+        45.02
+      ],
+      "q_pin_xy_um": [
+        103.73,
+        45.012
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 39.613
+    },
+    {
+      "scan_index": 55,
+      "logical_index": 77,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[4]",
+      "instance_name": "u_scan_077_u_apb_regs_baud_reg_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 99.59,
+      "placed_y_um": 42.16,
+      "scd_pin_xy_um": [
+        98.018,
+        41.651
+      ],
+      "q_pin_xy_um": [
+        105.117,
+        42.049
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 9.073
+    },
+    {
+      "scan_index": 56,
+      "logical_index": 86,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[13]",
+      "instance_name": "u_scan_086_u_apb_regs_baud_reg_13",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 99.13,
+      "placed_y_um": 36.72,
+      "scd_pin_xy_um": [
+        97.558,
+        36.211
+      ],
+      "q_pin_xy_um": [
+        104.657,
+        36.609
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 13.397
+    },
+    {
+      "scan_index": 57,
+      "logical_index": 87,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[14]",
+      "instance_name": "u_scan_087_u_apb_regs_baud_reg_14",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 98.21,
+      "placed_y_um": 28.56,
+      "scd_pin_xy_um": [
+        96.638,
+        29.069
+      ],
+      "q_pin_xy_um": [
+        103.737,
+        28.671
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 15.559
+    },
+    {
+      "scan_index": 58,
+      "logical_index": 88,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[15]",
+      "instance_name": "u_scan_088_u_apb_regs_baud_reg_15",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 108.79,
+      "placed_y_um": 31.28,
+      "scd_pin_xy_um": [
+        102.793,
+        31.14
+      ],
+      "q_pin_xy_um": [
+        114.77,
+        31.148
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 3.413
+    },
+    {
+      "scan_index": 59,
+      "logical_index": 85,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[12]",
+      "instance_name": "u_scan_085_u_apb_regs_baud_reg_12",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 118.91,
+      "placed_y_um": 34.0,
+      "scd_pin_xy_um": [
+        112.913,
+        34.14
+      ],
+      "q_pin_xy_um": [
+        124.89,
+        34.132
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 4.849
+    },
+    {
+      "scan_index": 60,
+      "logical_index": 84,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[11]",
+      "instance_name": "u_scan_084_u_apb_regs_baud_reg_11",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 125.81,
+      "placed_y_um": 39.44,
+      "scd_pin_xy_um": [
+        124.238,
+        39.949
+      ],
+      "q_pin_xy_um": [
+        131.337,
+        39.551
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 6.469
+    },
+    {
+      "scan_index": 61,
+      "logical_index": 83,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[10]",
+      "instance_name": "u_scan_083_u_apb_regs_baud_reg_10",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 124.89,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        123.318,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        130.417,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 15.559
+    },
+    {
+      "scan_index": 62,
+      "logical_index": 79,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[6]",
+      "instance_name": "u_scan_079_u_apb_regs_baud_reg_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 123.97,
+      "placed_y_um": 50.32,
+      "scd_pin_xy_um": [
+        122.398,
+        50.829
+      ],
+      "q_pin_xy_um": [
+        129.497,
+        50.431
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 11.359
+    },
+    {
+      "scan_index": 63,
+      "logical_index": 78,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[5]",
+      "instance_name": "u_scan_078_u_apb_regs_baud_reg_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.47,
+      "placed_y_um": 50.32,
+      "scd_pin_xy_um": [
+        110.898,
+        50.829
+      ],
+      "q_pin_xy_um": [
+        117.997,
+        50.431
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 18.997
+    },
+    {
+      "scan_index": 64,
+      "logical_index": 74,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.baud_reg[1]",
+      "instance_name": "u_scan_074_u_apb_regs_baud_reg_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_01",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 99.13,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        97.558,
+        63.411
+      ],
+      "q_pin_xy_um": [
+        104.657,
+        63.809
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 33.419
+    },
+    {
+      "scan_index": 65,
+      "logical_index": 53,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[3]",
+      "instance_name": "u_scan_053_u_apb_regs_txdata_reg_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": "u_dft_lockup_02",
+      "reset_bit": 0,
+      "placed_x_um": 74.75,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        73.178,
+        63.411
+      ],
+      "q_pin_xy_um": [
+        80.277,
+        63.809
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 31.877
+    },
+    {
+      "scan_index": 66,
+      "logical_index": 95,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.overrun_reg",
+      "instance_name": "u_scan_095_u_apb_regs_overrun_reg",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 71.53,
+      "placed_y_um": 66.64,
+      "scd_pin_xy_um": [
+        69.958,
+        67.149
+      ],
+      "q_pin_xy_um": [
+        77.057,
+        66.751
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 13.659
+    },
+    {
+      "scan_index": 67,
+      "logical_index": 57,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[7]",
+      "instance_name": "u_scan_057_u_apb_regs_txdata_reg_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 63.71,
+      "placed_y_um": 61.2,
+      "scd_pin_xy_um": [
+        62.138,
+        61.709
+      ],
+      "q_pin_xy_um": [
+        69.237,
+        61.311
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 19.961
+    },
+    {
+      "scan_index": 68,
+      "logical_index": 54,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[4]",
+      "instance_name": "u_scan_054_u_apb_regs_txdata_reg_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 60.49,
+      "placed_y_um": 55.76,
+      "scd_pin_xy_um": [
+        58.918,
+        56.269
+      ],
+      "q_pin_xy_um": [
+        66.017,
+        55.871
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 15.361
+    },
+    {
+      "scan_index": 69,
+      "logical_index": 71,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.cfg_reg[5]",
+      "instance_name": "u_scan_071_u_apb_regs_cfg_reg_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 69.23,
+      "placed_y_um": 50.32,
+      "scd_pin_xy_um": [
+        67.658,
+        50.829
+      ],
+      "q_pin_xy_um": [
+        74.757,
+        50.431
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 6.683
+    },
+    {
+      "scan_index": 70,
+      "logical_index": 94,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.frame_err_reg",
+      "instance_name": "u_scan_094_u_apb_regs_frame_err_reg",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 71.99,
+      "placed_y_um": 39.44,
+      "scd_pin_xy_um": [
+        70.418,
+        39.949
+      ],
+      "q_pin_xy_um": [
+        77.517,
+        39.551
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 14.821
+    },
+    {
+      "scan_index": 71,
+      "logical_index": 61,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[3]",
+      "instance_name": "u_scan_061_u_apb_regs_rxdata_reg_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 78.89,
+      "placed_y_um": 36.72,
+      "scd_pin_xy_um": [
+        77.318,
+        36.211
+      ],
+      "q_pin_xy_um": [
+        84.417,
+        36.609
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 3.539
+    },
+    {
+      "scan_index": 72,
+      "logical_index": 58,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[0]",
+      "instance_name": "u_scan_058_u_apb_regs_rxdata_reg_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 86.25,
+      "placed_y_um": 28.56,
+      "scd_pin_xy_um": [
+        84.678,
+        29.069
+      ],
+      "q_pin_xy_um": [
+        91.777,
+        28.671
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 7.801
+    },
+    {
+      "scan_index": 73,
+      "logical_index": 59,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[1]",
+      "instance_name": "u_scan_059_u_apb_regs_rxdata_reg_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 86.25,
+      "placed_y_um": 17.68,
+      "scd_pin_xy_um": [
+        84.678,
+        18.189
+      ],
+      "q_pin_xy_um": [
+        91.777,
+        17.791
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 17.581
+    },
+    {
+      "scan_index": 74,
+      "logical_index": 60,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[2]",
+      "instance_name": "u_scan_060_u_apb_regs_rxdata_reg_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 79.81,
+      "placed_y_um": 14.96,
+      "scd_pin_xy_um": [
+        78.238,
+        14.451
+      ],
+      "q_pin_xy_um": [
+        85.337,
+        14.849
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 16.879
+    },
+    {
+      "scan_index": 75,
+      "logical_index": 64,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[6]",
+      "instance_name": "u_scan_064_u_apb_regs_rxdata_reg_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 83.03,
+      "placed_y_um": 20.4,
+      "scd_pin_xy_um": [
+        81.458,
+        19.891
+      ],
+      "q_pin_xy_um": [
+        88.557,
+        20.289
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 8.921
+    },
+    {
+      "scan_index": 76,
+      "logical_index": 63,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[5]",
+      "instance_name": "u_scan_063_u_apb_regs_rxdata_reg_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 78.89,
+      "placed_y_um": 25.84,
+      "scd_pin_xy_um": [
+        77.318,
+        25.331
+      ],
+      "q_pin_xy_um": [
+        84.417,
+        25.729
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 16.281
+    },
+    {
+      "scan_index": 77,
+      "logical_index": 65,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[7]",
+      "instance_name": "u_scan_065_u_apb_regs_rxdata_reg_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 80.73,
+      "placed_y_um": 31.28,
+      "scd_pin_xy_um": [
+        79.158,
+        30.771
+      ],
+      "q_pin_xy_um": [
+        86.257,
+        31.169
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.301
+    },
+    {
+      "scan_index": 78,
+      "logical_index": 62,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rxdata_reg[4]",
+      "instance_name": "u_scan_062_u_apb_regs_rxdata_reg_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 77.97,
+      "placed_y_um": 42.16,
+      "scd_pin_xy_um": [
+        76.398,
+        41.651
+      ],
+      "q_pin_xy_um": [
+        83.497,
+        42.049
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 20.341
+    },
+    {
+      "scan_index": 79,
+      "logical_index": 69,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.cfg_reg[3]",
+      "instance_name": "u_scan_069_u_apb_regs_cfg_reg_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 84.87,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        83.298,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        90.397,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 5.241
+    },
+    {
+      "scan_index": 80,
+      "logical_index": 93,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.parity_err_reg",
+      "instance_name": "u_scan_093_u_apb_regs_parity_err_reg",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 73.37,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        71.798,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        78.897,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 18.997
+    },
+    {
+      "scan_index": 81,
+      "logical_index": 55,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[5]",
+      "instance_name": "u_scan_055_u_apb_regs_txdata_reg_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 73.37,
+      "placed_y_um": 53.04,
+      "scd_pin_xy_um": [
+        71.798,
+        52.531
+      ],
+      "q_pin_xy_um": [
+        78.897,
+        52.929
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 82,
+      "logical_index": 72,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.cfg_reg[6]",
+      "instance_name": "u_scan_072_u_apb_regs_cfg_reg_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 59.11,
+      "placed_y_um": 53.04,
+      "scd_pin_xy_um": [
+        57.538,
+        52.531
+      ],
+      "q_pin_xy_um": [
+        64.637,
+        52.929
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 21.757
+    },
+    {
+      "scan_index": 83,
+      "logical_index": 70,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.cfg_reg[4]",
+      "instance_name": "u_scan_070_u_apb_regs_cfg_reg_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 47.61,
+      "placed_y_um": 53.04,
+      "scd_pin_xy_um": [
+        46.038,
+        52.531
+      ],
+      "q_pin_xy_um": [
+        53.137,
+        52.929
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 18.997
+    },
+    {
+      "scan_index": 84,
+      "logical_index": 56,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[6]",
+      "instance_name": "u_scan_056_u_apb_regs_txdata_reg_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 54.05,
+      "placed_y_um": 58.48,
+      "scd_pin_xy_um": [
+        52.478,
+        57.971
+      ],
+      "q_pin_xy_um": [
+        59.577,
+        58.369
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 5.701
+    },
+    {
+      "scan_index": 85,
+      "logical_index": 52,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[2]",
+      "instance_name": "u_scan_052_u_apb_regs_txdata_reg_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 55.89,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        54.318,
+        63.411
+      ],
+      "q_pin_xy_um": [
+        61.417,
+        63.809
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.301
+    },
+    {
+      "scan_index": 86,
+      "logical_index": 67,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.cfg_reg[1]",
+      "instance_name": "u_scan_067_u_apb_regs_cfg_reg_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 55.89,
+      "placed_y_um": 69.36,
+      "scd_pin_xy_um": [
+        54.318,
+        68.851
+      ],
+      "q_pin_xy_um": [
+        61.417,
+        69.249
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 87,
+      "logical_index": 91,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.ier_reg[2]",
+      "instance_name": "u_scan_091_u_apb_regs_ier_reg_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 62.79,
+      "placed_y_um": 72.08,
+      "scd_pin_xy_um": [
+        61.218,
+        72.589
+      ],
+      "q_pin_xy_um": [
+        68.317,
+        72.191
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 3.539
+    },
+    {
+      "scan_index": 88,
+      "logical_index": 51,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[1]",
+      "instance_name": "u_scan_051_u_apb_regs_txdata_reg_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 60.49,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        58.918,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        66.017,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 15.237
+    },
+    {
+      "scan_index": 89,
+      "logical_index": 66,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.cfg_reg[0]",
+      "instance_name": "u_scan_066_u_apb_regs_cfg_reg_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 60.49,
+      "placed_y_um": 85.68,
+      "scd_pin_xy_um": [
+        58.918,
+        85.171
+      ],
+      "q_pin_xy_um": [
+        66.017,
+        85.569
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 14.639
+    },
+    {
+      "scan_index": 90,
+      "logical_index": 68,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.cfg_reg[2]",
+      "instance_name": "u_scan_068_u_apb_regs_cfg_reg_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 60.49,
+      "placed_y_um": 82.96,
+      "scd_pin_xy_um": [
+        58.918,
+        83.469
+      ],
+      "q_pin_xy_um": [
+        66.017,
+        83.071
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 9.199
+    },
+    {
+      "scan_index": 91,
+      "logical_index": 50,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.txdata_reg[0]",
+      "instance_name": "u_scan_050_u_apb_regs_txdata_reg_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 74.29,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        72.718,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        79.817,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 11.743
+    },
+    {
+      "scan_index": 92,
+      "logical_index": 90,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.ier_reg[1]",
+      "instance_name": "u_scan_090_u_apb_regs_ier_reg_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 77.05,
+      "placed_y_um": 80.24,
+      "scd_pin_xy_um": [
+        75.478,
+        79.731
+      ],
+      "q_pin_xy_um": [
+        82.577,
+        80.129
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 6.439
+    },
+    {
+      "scan_index": 93,
+      "logical_index": 89,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.ier_reg[0]",
+      "instance_name": "u_scan_089_u_apb_regs_ier_reg_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 86.25,
+      "placed_y_um": 85.68,
+      "scd_pin_xy_um": [
+        84.678,
+        85.171
+      ],
+      "q_pin_xy_um": [
+        91.777,
+        85.569
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 7.143
+    },
+    {
+      "scan_index": 94,
+      "logical_index": 92,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.rx_done_reg",
+      "instance_name": "u_scan_092_u_apb_regs_rx_done_reg",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 79.35,
+      "placed_y_um": 91.12,
+      "scd_pin_xy_um": [
+        77.778,
+        90.611
+      ],
+      "q_pin_xy_um": [
+        84.877,
+        91.009
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 19.041
+    },
+    {
+      "scan_index": 95,
+      "logical_index": 96,
+      "module": "u_apb_regs",
+      "rtl_signal": "u_apb_regs.irq",
+      "instance_name": "u_scan_096_u_apb_regs_irq",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_03",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 69.23,
+      "placed_y_um": 93.84,
+      "scd_pin_xy_um": [
+        67.658,
+        94.349
+      ],
+      "q_pin_xy_um": [
+        74.757,
+        93.951
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 20.559
+    },
+    {
+      "scan_index": 96,
+      "logical_index": 136,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.stop2_r",
+      "instance_name": "u_scan_136_u_uart_tx_stop2_r",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": "u_dft_lockup_03",
+      "reset_bit": 0,
+      "placed_x_um": 61.41,
+      "placed_y_um": 96.56,
+      "scd_pin_xy_um": [
+        59.838,
+        96.051
+      ],
+      "q_pin_xy_um": [
+        66.937,
+        96.449
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 17.019
+    },
+    {
+      "scan_index": 97,
+      "logical_index": 117,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.tx",
+      "instance_name": "u_scan_117_u_uart_tx_tx",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 60.95,
+      "placed_y_um": 99.28,
+      "scd_pin_xy_um": [
+        54.953,
+        99.42
+      ],
+      "q_pin_xy_um": [
+        66.93,
+        99.412
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 14.955
+    },
+    {
+      "scan_index": 98,
+      "logical_index": 118,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.tx_done",
+      "instance_name": "u_scan_118_u_uart_tx_tx_done",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 60.95,
+      "placed_y_um": 107.44,
+      "scd_pin_xy_um": [
+        54.953,
+        107.3
+      ],
+      "q_pin_xy_um": [
+        66.93,
+        107.308
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 19.865
+    },
+    {
+      "scan_index": 99,
+      "logical_index": 115,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.state[1]",
+      "instance_name": "u_scan_115_u_uart_tx_state_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 34.73,
+      "placed_y_um": 107.44,
+      "scd_pin_xy_um": [
+        33.158,
+        106.931
+      ],
+      "q_pin_xy_um": [
+        40.257,
+        107.329
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 34.149
+    },
+    {
+      "scan_index": 100,
+      "logical_index": 116,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.state[2]",
+      "instance_name": "u_scan_116_u_uart_tx_state_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 35.65,
+      "placed_y_um": 102.0,
+      "scd_pin_xy_um": [
+        34.078,
+        101.491
+      ],
+      "q_pin_xy_um": [
+        41.177,
+        101.889
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.017
+    },
+    {
+      "scan_index": 101,
+      "logical_index": 122,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.tick_cnt[3]",
+      "instance_name": "u_scan_122_u_uart_tx_tick_cnt_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 22.77,
+      "placed_y_um": 104.72,
+      "scd_pin_xy_um": [
+        21.198,
+        105.229
+      ],
+      "q_pin_xy_um": [
+        28.297,
+        104.831
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 23.319
+    },
+    {
+      "scan_index": 102,
+      "logical_index": 120,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.tick_cnt[1]",
+      "instance_name": "u_scan_120_u_uart_tx_tick_cnt_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 11.27,
+      "placed_y_um": 104.72,
+      "scd_pin_xy_um": [
+        9.698,
+        105.229
+      ],
+      "q_pin_xy_um": [
+        16.797,
+        104.831
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 18.997
+    },
+    {
+      "scan_index": 103,
+      "logical_index": 121,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.tick_cnt[2]",
+      "instance_name": "u_scan_121_u_uart_tx_tick_cnt_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 14.49,
+      "placed_y_um": 99.28,
+      "scd_pin_xy_um": [
+        12.918,
+        99.789
+      ],
+      "q_pin_xy_um": [
+        20.017,
+        99.391
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 8.921
+    },
+    {
+      "scan_index": 104,
+      "logical_index": 119,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.tick_cnt[0]",
+      "instance_name": "u_scan_119_u_uart_tx_tick_cnt_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 96.56,
+      "scd_pin_xy_um": [
+        8.318,
+        96.051
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        96.449
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 15.039
+    },
+    {
+      "scan_index": 105,
+      "logical_index": 123,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.bit_idx[0]",
+      "instance_name": "u_scan_123_u_uart_tx_bit_idx_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 13.57,
+      "placed_y_um": 93.84,
+      "scd_pin_xy_um": [
+        11.998,
+        94.349
+      ],
+      "q_pin_xy_um": [
+        19.097,
+        93.951
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 5.519
+    },
+    {
+      "scan_index": 106,
+      "logical_index": 114,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.state[0]",
+      "instance_name": "u_scan_114_u_uart_tx_state_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 21.85,
+      "placed_y_um": 91.12,
+      "scd_pin_xy_um": [
+        20.278,
+        90.611
+      ],
+      "q_pin_xy_um": [
+        27.377,
+        91.009
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 4.521
+    },
+    {
+      "scan_index": 107,
+      "logical_index": 124,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.bit_idx[1]",
+      "instance_name": "u_scan_124_u_uart_tx_bit_idx_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 91.12,
+      "scd_pin_xy_um": [
+        8.318,
+        90.611
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        91.009
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 19.457
+    },
+    {
+      "scan_index": 108,
+      "logical_index": 125,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.bit_idx[2]",
+      "instance_name": "u_scan_125_u_uart_tx_bit_idx_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 85.68,
+      "scd_pin_xy_um": [
+        8.318,
+        85.171
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        85.569
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.937
+    },
+    {
+      "scan_index": 109,
+      "logical_index": 137,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.last_idx[0]",
+      "instance_name": "u_scan_137_u_uart_tx_last_idx_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 12.19,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        10.618,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        17.717,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 12.339
+    },
+    {
+      "scan_index": 110,
+      "logical_index": 134,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.par_en_r",
+      "instance_name": "u_scan_134_u_uart_tx_par_en_r",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 24.15,
+      "placed_y_um": 80.24,
+      "scd_pin_xy_um": [
+        22.578,
+        79.731
+      ],
+      "q_pin_xy_um": [
+        29.677,
+        80.129
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 6.961
+    },
+    {
+      "scan_index": 111,
+      "logical_index": 126,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[0]",
+      "instance_name": "u_scan_126_u_uart_tx_shreg_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 41.17,
+      "placed_y_um": 82.96,
+      "scd_pin_xy_um": [
+        39.598,
+        83.469
+      ],
+      "q_pin_xy_um": [
+        46.697,
+        83.071
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 13.261
+    },
+    {
+      "scan_index": 112,
+      "logical_index": 127,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[1]",
+      "instance_name": "u_scan_127_u_uart_tx_shreg_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 47.61,
+      "placed_y_um": 80.24,
+      "scd_pin_xy_um": [
+        46.038,
+        79.731
+      ],
+      "q_pin_xy_um": [
+        53.137,
+        80.129
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 3.999
+    },
+    {
+      "scan_index": 113,
+      "logical_index": 128,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[2]",
+      "instance_name": "u_scan_128_u_uart_tx_shreg_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 47.15,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        45.578,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        52.677,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 9.659
+    },
+    {
+      "scan_index": 114,
+      "logical_index": 129,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[3]",
+      "instance_name": "u_scan_129_u_uart_tx_shreg_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 47.61,
+      "placed_y_um": 74.8,
+      "scd_pin_xy_um": [
+        46.038,
+        74.291
+      ],
+      "q_pin_xy_um": [
+        53.137,
+        74.689
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 9.979
+    },
+    {
+      "scan_index": 115,
+      "logical_index": 130,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[4]",
+      "instance_name": "u_scan_130_u_uart_tx_shreg_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 25.07,
+      "placed_y_um": 74.8,
+      "scd_pin_xy_um": [
+        23.498,
+        74.291
+      ],
+      "q_pin_xy_um": [
+        30.597,
+        74.689
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 30.037
+    },
+    {
+      "scan_index": 116,
+      "logical_index": 135,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.parity_bit",
+      "instance_name": "u_scan_135_u_uart_tx_parity_bit",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 22.77,
+      "placed_y_um": 72.08,
+      "scd_pin_xy_um": [
+        21.198,
+        72.589
+      ],
+      "q_pin_xy_um": [
+        28.297,
+        72.191
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 11.499
+    },
+    {
+      "scan_index": 117,
+      "logical_index": 138,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.last_idx[1]",
+      "instance_name": "u_scan_138_u_uart_tx_last_idx_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 11.27,
+      "placed_y_um": 72.08,
+      "scd_pin_xy_um": [
+        9.698,
+        72.589
+      ],
+      "q_pin_xy_um": [
+        16.797,
+        72.191
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 18.997
+    },
+    {
+      "scan_index": 118,
+      "logical_index": 132,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[6]",
+      "instance_name": "u_scan_132_u_uart_tx_shreg_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 11.73,
+      "placed_y_um": 66.64,
+      "scd_pin_xy_um": [
+        10.158,
+        67.149
+      ],
+      "q_pin_xy_um": [
+        17.257,
+        66.751
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 11.681
+    },
+    {
+      "scan_index": 119,
+      "logical_index": 133,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[7]",
+      "instance_name": "u_scan_133_u_uart_tx_shreg_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 21.85,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        20.278,
+        63.411
+      ],
+      "q_pin_xy_um": [
+        27.377,
+        63.809
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 6.361
+    },
+    {
+      "scan_index": 120,
+      "logical_index": 131,
+      "module": "u_uart_tx",
+      "rtl_signal": "u_uart_tx.shreg[5]",
+      "instance_name": "u_scan_131_u_uart_tx_shreg_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_05",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 63.92,
+      "scd_pin_xy_um": [
+        8.318,
+        63.411
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        63.809
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 19.457
+    },
+    {
+      "scan_index": 121,
+      "logical_index": 179,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.last_bit[0]",
+      "instance_name": "u_scan_179_u_uart_rx_last_bit_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": "u_dft_lockup_04",
+      "reset_bit": 0,
+      "placed_x_um": 15.41,
+      "placed_y_um": 61.2,
+      "scd_pin_xy_um": [
+        13.838,
+        61.709
+      ],
+      "q_pin_xy_um": [
+        20.937,
+        61.311
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 3.679
+    },
+    {
+      "scan_index": 122,
+      "logical_index": 142,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_prev",
+      "instance_name": "u_scan_142_u_uart_rx_rx_prev",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 22.31,
+      "placed_y_um": 55.76,
+      "scd_pin_xy_um": [
+        16.313,
+        55.9
+      ],
+      "q_pin_xy_um": [
+        28.29,
+        55.892
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 10.035
+    },
+    {
+      "scan_index": 123,
+      "logical_index": 166,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.stop_two_q",
+      "instance_name": "u_scan_166_u_uart_rx_stop_two_q",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 30.59,
+      "placed_y_um": 53.04,
+      "scd_pin_xy_um": [
+        29.018,
+        52.531
+      ],
+      "q_pin_xy_um": [
+        36.117,
+        52.929
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 4.089
+    },
+    {
+      "scan_index": 124,
+      "logical_index": 165,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.parity_type_q",
+      "instance_name": "u_scan_165_u_uart_rx_parity_type_q",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 34.73,
+      "placed_y_um": 50.32,
+      "scd_pin_xy_um": [
+        33.158,
+        50.829
+      ],
+      "q_pin_xy_um": [
+        40.257,
+        50.431
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 5.059
+    },
+    {
+      "scan_index": 125,
+      "logical_index": 164,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.parity_en_q",
+      "instance_name": "u_scan_164_u_uart_rx_parity_en_q",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 38.87,
+      "placed_y_um": 55.76,
+      "scd_pin_xy_um": [
+        37.298,
+        56.269
+      ],
+      "q_pin_xy_um": [
+        44.397,
+        55.871
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 8.797
+    },
+    {
+      "scan_index": 126,
+      "logical_index": 180,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.last_bit[1]",
+      "instance_name": "u_scan_180_u_uart_rx_last_bit_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 53.04,
+      "scd_pin_xy_um": [
+        8.318,
+        52.531
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        52.929
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 39.419
+    },
+    {
+      "scan_index": 127,
+      "logical_index": 144,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.tick_count[0]",
+      "instance_name": "u_scan_144_u_uart_rx_tick_count_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 13.11,
+      "placed_y_um": 50.32,
+      "scd_pin_xy_um": [
+        11.538,
+        50.829
+      ],
+      "q_pin_xy_um": [
+        18.637,
+        50.431
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 5.979
+    },
+    {
+      "scan_index": 128,
+      "logical_index": 147,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.tick_count[3]",
+      "instance_name": "u_scan_147_u_uart_rx_tick_count_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 21.85,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        20.278,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        27.377,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 4.981
+    },
+    {
+      "scan_index": 129,
+      "logical_index": 146,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.tick_count[2]",
+      "instance_name": "u_scan_146_u_uart_rx_tick_count_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 11.73,
+      "placed_y_um": 44.88,
+      "scd_pin_xy_um": [
+        10.158,
+        45.389
+      ],
+      "q_pin_xy_um": [
+        17.257,
+        44.991
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 19.319
+    },
+    {
+      "scan_index": 130,
+      "logical_index": 149,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.sample_d1",
+      "instance_name": "u_scan_149_u_uart_rx_sample_d1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 14.49,
+      "placed_y_um": 39.44,
+      "scd_pin_xy_um": [
+        8.493,
+        39.58
+      ],
+      "q_pin_xy_um": [
+        20.47,
+        39.572
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 14.175
+    },
+    {
+      "scan_index": 131,
+      "logical_index": 145,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.tick_count[1]",
+      "instance_name": "u_scan_145_u_uart_rx_tick_count_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 14.03,
+      "placed_y_um": 34.0,
+      "scd_pin_xy_um": [
+        12.458,
+        34.509
+      ],
+      "q_pin_xy_um": [
+        19.557,
+        34.111
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 13.075
+    },
+    {
+      "scan_index": 132,
+      "logical_index": 167,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.second_stop",
+      "instance_name": "u_scan_167_u_uart_rx_second_stop",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 17.71,
+      "placed_y_um": 28.56,
+      "scd_pin_xy_um": [
+        16.138,
+        29.069
+      ],
+      "q_pin_xy_um": [
+        23.237,
+        28.671
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 8.461
+    },
+    {
+      "scan_index": 133,
+      "logical_index": 163,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.frame_err_work",
+      "instance_name": "u_scan_163_u_uart_rx_frame_err_work",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 25.84,
+      "scd_pin_xy_um": [
+        8.318,
+        25.331
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        25.729
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 18.259
+    },
+    {
+      "scan_index": 134,
+      "logical_index": 148,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.sample_d2",
+      "instance_name": "u_scan_148_u_uart_rx_sample_d2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 10.81,
+      "placed_y_um": 23.12,
+      "scd_pin_xy_um": [
+        4.813,
+        23.26
+      ],
+      "q_pin_xy_um": [
+        16.79,
+        23.252
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 13.073
+    },
+    {
+      "scan_index": 135,
+      "logical_index": 151,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.bit_index[1]",
+      "instance_name": "u_scan_151_u_uart_rx_bit_index_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 20.4,
+      "scd_pin_xy_um": [
+        8.318,
+        19.891
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        20.289
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 11.833
+    },
+    {
+      "scan_index": 136,
+      "logical_index": 150,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.bit_index[0]",
+      "instance_name": "u_scan_150_u_uart_rx_bit_index_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 9.89,
+      "placed_y_um": 9.52,
+      "scd_pin_xy_um": [
+        8.318,
+        9.011
+      ],
+      "q_pin_xy_um": [
+        15.417,
+        9.409
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 18.377
+    },
+    {
+      "scan_index": 137,
+      "logical_index": 152,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.bit_index[2]",
+      "instance_name": "u_scan_152_u_uart_rx_bit_index_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 11.27,
+      "placed_y_um": 6.8,
+      "scd_pin_xy_um": [
+        9.698,
+        7.309
+      ],
+      "q_pin_xy_um": [
+        16.797,
+        6.911
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 7.819
+    },
+    {
+      "scan_index": 138,
+      "logical_index": 153,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[0]",
+      "instance_name": "u_scan_153_u_uart_rx_data_work_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 22.77,
+      "placed_y_um": 6.8,
+      "scd_pin_xy_um": [
+        21.198,
+        7.309
+      ],
+      "q_pin_xy_um": [
+        28.297,
+        6.911
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 4.799
+    },
+    {
+      "scan_index": 139,
+      "logical_index": 156,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[3]",
+      "instance_name": "u_scan_156_u_uart_rx_data_work_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 22.77,
+      "placed_y_um": 4.08,
+      "scd_pin_xy_um": [
+        21.198,
+        3.571
+      ],
+      "q_pin_xy_um": [
+        28.297,
+        3.969
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.439
+    },
+    {
+      "scan_index": 140,
+      "logical_index": 154,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[1]",
+      "instance_name": "u_scan_154_u_uart_rx_data_work_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 48.53,
+      "placed_y_um": 4.08,
+      "scd_pin_xy_um": [
+        46.958,
+        3.571
+      ],
+      "q_pin_xy_um": [
+        54.057,
+        3.969
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 19.059
+    },
+    {
+      "scan_index": 141,
+      "logical_index": 159,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[6]",
+      "instance_name": "u_scan_159_u_uart_rx_data_work_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 48.53,
+      "placed_y_um": 6.8,
+      "scd_pin_xy_um": [
+        46.958,
+        7.309
+      ],
+      "q_pin_xy_um": [
+        54.057,
+        6.911
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 10.439
+    },
+    {
+      "scan_index": 142,
+      "logical_index": 158,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[5]",
+      "instance_name": "u_scan_158_u_uart_rx_data_work_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 49.91,
+      "placed_y_um": 9.52,
+      "scd_pin_xy_um": [
+        48.338,
+        9.011
+      ],
+      "q_pin_xy_um": [
+        55.437,
+        9.409
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 7.819
+    },
+    {
+      "scan_index": 143,
+      "logical_index": 155,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[2]",
+      "instance_name": "u_scan_155_u_uart_rx_data_work_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 49.91,
+      "placed_y_um": 14.96,
+      "scd_pin_xy_um": [
+        48.338,
+        14.451
+      ],
+      "q_pin_xy_um": [
+        55.437,
+        14.849
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 144,
+      "logical_index": 157,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[4]",
+      "instance_name": "u_scan_157_u_uart_rx_data_work_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 35.65,
+      "placed_y_um": 20.4,
+      "scd_pin_xy_um": [
+        34.078,
+        19.891
+      ],
+      "q_pin_xy_um": [
+        41.177,
+        20.289
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 26.401
+    },
+    {
+      "scan_index": 145,
+      "logical_index": 160,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.data_work[7]",
+      "instance_name": "u_scan_160_u_uart_rx_data_work_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 41.63,
+      "placed_y_um": 17.68,
+      "scd_pin_xy_um": [
+        40.058,
+        18.189
+      ],
+      "q_pin_xy_um": [
+        47.157,
+        17.791
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 3.219
+    },
+    {
+      "scan_index": 146,
+      "logical_index": 161,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.parity_acc",
+      "instance_name": "u_scan_161_u_uart_rx_parity_acc",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 47.61,
+      "placed_y_um": 25.84,
+      "scd_pin_xy_um": [
+        46.038,
+        25.331
+      ],
+      "q_pin_xy_um": [
+        53.137,
+        25.729
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 8.659
+    },
+    {
+      "scan_index": 147,
+      "logical_index": 162,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.parity_err_work",
+      "instance_name": "u_scan_162_u_uart_rx_parity_err_work",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 42.55,
+      "placed_y_um": 34.0,
+      "scd_pin_xy_um": [
+        40.978,
+        34.509
+      ],
+      "q_pin_xy_um": [
+        48.077,
+        34.111
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 20.939
+    },
+    {
+      "scan_index": 148,
+      "logical_index": 140,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.state[1]",
+      "instance_name": "u_scan_140_u_uart_rx_state_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 49.91,
+      "placed_y_um": 31.28,
+      "scd_pin_xy_um": [
+        48.338,
+        30.771
+      ],
+      "q_pin_xy_um": [
+        55.437,
+        31.169
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 3.601
+    },
+    {
+      "scan_index": 149,
+      "logical_index": 139,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.state[0]",
+      "instance_name": "u_scan_139_u_uart_rx_state_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 55.89,
+      "placed_y_um": 36.72,
+      "scd_pin_xy_um": [
+        54.318,
+        36.211
+      ],
+      "q_pin_xy_um": [
+        61.417,
+        36.609
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 6.161
+    },
+    {
+      "scan_index": 150,
+      "logical_index": 141,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.state[2]",
+      "instance_name": "u_scan_141_u_uart_rx_state_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_04",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 60.49,
+      "placed_y_um": 39.44,
+      "scd_pin_xy_um": [
+        58.918,
+        39.949
+      ],
+      "q_pin_xy_um": [
+        66.017,
+        39.551
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 5.839
+    },
+    {
+      "scan_index": 151,
+      "logical_index": 177,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.parity_err",
+      "instance_name": "u_scan_177_u_uart_rx_parity_err",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": "u_dft_lockup_05",
+      "reset_bit": 0,
+      "placed_x_um": 61.41,
+      "placed_y_um": 31.28,
+      "scd_pin_xy_um": [
+        59.838,
+        30.771
+      ],
+      "q_pin_xy_um": [
+        66.937,
+        31.169
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 14.959
+    },
+    {
+      "scan_index": 152,
+      "logical_index": 175,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[7]",
+      "instance_name": "u_scan_175_u_uart_rx_rx_data_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 61.41,
+      "placed_y_um": 28.56,
+      "scd_pin_xy_um": [
+        59.838,
+        29.069
+      ],
+      "q_pin_xy_um": [
+        66.937,
+        28.671
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 9.199
+    },
+    {
+      "scan_index": 153,
+      "logical_index": 178,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.frame_err",
+      "instance_name": "u_scan_178_u_uart_rx_frame_err",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 61.41,
+      "placed_y_um": 25.84,
+      "scd_pin_xy_um": [
+        59.838,
+        25.331
+      ],
+      "q_pin_xy_um": [
+        66.937,
+        25.729
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.439
+    },
+    {
+      "scan_index": 154,
+      "logical_index": 172,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[4]",
+      "instance_name": "u_scan_172_u_uart_rx_rx_data_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 61.87,
+      "placed_y_um": 23.12,
+      "scd_pin_xy_um": [
+        60.298,
+        23.629
+      ],
+      "q_pin_xy_um": [
+        67.397,
+        23.231
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 8.739
+    },
+    {
+      "scan_index": 155,
+      "logical_index": 168,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[0]",
+      "instance_name": "u_scan_168_u_uart_rx_rx_data_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 63.25,
+      "placed_y_um": 17.68,
+      "scd_pin_xy_um": [
+        61.678,
+        18.189
+      ],
+      "q_pin_xy_um": [
+        68.777,
+        17.791
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 10.761
+    },
+    {
+      "scan_index": 156,
+      "logical_index": 170,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[2]",
+      "instance_name": "u_scan_170_u_uart_rx_rx_data_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 64.63,
+      "placed_y_um": 12.24,
+      "scd_pin_xy_um": [
+        63.058,
+        12.749
+      ],
+      "q_pin_xy_um": [
+        70.157,
+        12.351
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 10.761
+    },
+    {
+      "scan_index": 157,
+      "logical_index": 169,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[1]",
+      "instance_name": "u_scan_169_u_uart_rx_rx_data_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 73.37,
+      "placed_y_um": 4.08,
+      "scd_pin_xy_um": [
+        71.798,
+        3.571
+      ],
+      "q_pin_xy_um": [
+        78.897,
+        3.969
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.421
+    },
+    {
+      "scan_index": 158,
+      "logical_index": 171,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[3]",
+      "instance_name": "u_scan_171_u_uart_rx_rx_data_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 61.41,
+      "placed_y_um": 4.08,
+      "scd_pin_xy_um": [
+        59.838,
+        3.571
+      ],
+      "q_pin_xy_um": [
+        66.937,
+        3.969
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 19.457
+    },
+    {
+      "scan_index": 159,
+      "logical_index": 174,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[6]",
+      "instance_name": "u_scan_174_u_uart_rx_rx_data_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 70.15,
+      "placed_y_um": 6.8,
+      "scd_pin_xy_um": [
+        68.578,
+        7.309
+      ],
+      "q_pin_xy_um": [
+        75.677,
+        6.911
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 4.981
+    },
+    {
+      "scan_index": 160,
+      "logical_index": 173,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_data[5]",
+      "instance_name": "u_scan_173_u_uart_rx_rx_data_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_02",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 73.37,
+      "placed_y_um": 9.52,
+      "scd_pin_xy_um": [
+        71.798,
+        9.011
+      ],
+      "q_pin_xy_um": [
+        78.897,
+        9.409
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 5.979
+    },
+    {
+      "scan_index": 161,
+      "logical_index": 109,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.acc[0]",
+      "instance_name": "u_scan_109_u_baud_gen_acc_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": "u_dft_lockup_06",
+      "reset_bit": 0,
+      "placed_x_um": 86.25,
+      "placed_y_um": 12.24,
+      "scd_pin_xy_um": [
+        84.678,
+        12.749
+      ],
+      "q_pin_xy_um": [
+        91.777,
+        12.351
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 9.121
+    },
+    {
+      "scan_index": 162,
+      "logical_index": 110,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.acc[1]",
+      "instance_name": "u_scan_110_u_baud_gen_acc_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 90.85,
+      "placed_y_um": 6.8,
+      "scd_pin_xy_um": [
+        89.278,
+        7.309
+      ],
+      "q_pin_xy_um": [
+        96.377,
+        6.911
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 7.541
+    },
+    {
+      "scan_index": 163,
+      "logical_index": 98,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[1]",
+      "instance_name": "u_scan_098_u_baud_gen_cnt_1",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 100.05,
+      "placed_y_um": 4.08,
+      "scd_pin_xy_um": [
+        98.478,
+        3.571
+      ],
+      "q_pin_xy_um": [
+        105.577,
+        3.969
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 5.441
+    },
+    {
+      "scan_index": 164,
+      "logical_index": 111,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.acc[2]",
+      "instance_name": "u_scan_111_u_baud_gen_acc_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 100.05,
+      "placed_y_um": 12.24,
+      "scd_pin_xy_um": [
+        98.478,
+        12.749
+      ],
+      "q_pin_xy_um": [
+        105.577,
+        12.351
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 15.879
+    },
+    {
+      "scan_index": 165,
+      "logical_index": 112,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.acc[3]",
+      "instance_name": "u_scan_112_u_baud_gen_acc_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 103.73,
+      "placed_y_um": 20.4,
+      "scd_pin_xy_um": [
+        102.158,
+        19.891
+      ],
+      "q_pin_xy_um": [
+        109.257,
+        20.289
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.959
+    },
+    {
+      "scan_index": 166,
+      "logical_index": 97,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[0]",
+      "instance_name": "u_scan_097_u_baud_gen_cnt_0",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 109.25,
+      "placed_y_um": 14.96,
+      "scd_pin_xy_um": [
+        107.678,
+        14.451
+      ],
+      "q_pin_xy_um": [
+        114.777,
+        14.849
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 7.417
+    },
+    {
+      "scan_index": 167,
+      "logical_index": 99,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[2]",
+      "instance_name": "u_scan_099_u_baud_gen_cnt_2",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 112.01,
+      "placed_y_um": 4.08,
+      "scd_pin_xy_um": [
+        110.438,
+        3.571
+      ],
+      "q_pin_xy_um": [
+        117.537,
+        3.969
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 15.617
+    },
+    {
+      "scan_index": 168,
+      "logical_index": 100,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[3]",
+      "instance_name": "u_scan_100_u_baud_gen_cnt_3",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 119.83,
+      "placed_y_um": 6.8,
+      "scd_pin_xy_um": [
+        118.258,
+        7.309
+      ],
+      "q_pin_xy_um": [
+        125.357,
+        6.911
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 4.061
+    },
+    {
+      "scan_index": 169,
+      "logical_index": 103,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[6]",
+      "instance_name": "u_scan_103_u_baud_gen_cnt_6",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 129.03,
+      "placed_y_um": 9.52,
+      "scd_pin_xy_um": [
+        127.458,
+        9.011
+      ],
+      "q_pin_xy_um": [
+        134.557,
+        9.409
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 4.201
+    },
+    {
+      "scan_index": 170,
+      "logical_index": 104,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[7]",
+      "instance_name": "u_scan_104_u_baud_gen_cnt_7",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 138.23,
+      "placed_y_um": 4.08,
+      "scd_pin_xy_um": [
+        136.658,
+        3.571
+      ],
+      "q_pin_xy_um": [
+        143.757,
+        3.969
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 7.939
+    },
+    {
+      "scan_index": 171,
+      "logical_index": 106,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[9]",
+      "instance_name": "u_scan_106_u_baud_gen_cnt_9",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 144.67,
+      "placed_y_um": 6.8,
+      "scd_pin_xy_um": [
+        143.098,
+        7.309
+      ],
+      "q_pin_xy_um": [
+        150.197,
+        6.911
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 3.999
+    },
+    {
+      "scan_index": 172,
+      "logical_index": 105,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[8]",
+      "instance_name": "u_scan_105_u_baud_gen_cnt_8",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 9.52,
+      "scd_pin_xy_um": [
+        149.078,
+        9.011
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        9.409
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 3.219
+    },
+    {
+      "scan_index": 173,
+      "logical_index": 107,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[10]",
+      "instance_name": "u_scan_107_u_baud_gen_cnt_10",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 150.65,
+      "placed_y_um": 14.96,
+      "scd_pin_xy_um": [
+        149.078,
+        14.451
+      ],
+      "q_pin_xy_um": [
+        156.177,
+        14.849
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 12.141
+    },
+    {
+      "scan_index": 174,
+      "logical_index": 108,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[11]",
+      "instance_name": "u_scan_108_u_baud_gen_cnt_11",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 148.35,
+      "placed_y_um": 17.68,
+      "scd_pin_xy_um": [
+        146.778,
+        18.189
+      ],
+      "q_pin_xy_um": [
+        153.877,
+        17.791
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 12.739
+    },
+    {
+      "scan_index": 175,
+      "logical_index": 102,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[5]",
+      "instance_name": "u_scan_102_u_baud_gen_cnt_5",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 128.57,
+      "placed_y_um": 14.96,
+      "scd_pin_xy_um": [
+        126.998,
+        14.451
+      ],
+      "q_pin_xy_um": [
+        134.097,
+        14.849
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 30.219
+    },
+    {
+      "scan_index": 176,
+      "logical_index": 101,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.cnt[4]",
+      "instance_name": "u_scan_101_u_baud_gen_cnt_4",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "dft_icg_gclk_07",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 129.95,
+      "placed_y_um": 20.4,
+      "scd_pin_xy_um": [
+        128.378,
+        19.891
+      ],
+      "q_pin_xy_um": [
+        135.477,
+        20.289
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 10.761
+    },
+    {
+      "scan_index": 177,
+      "logical_index": 113,
+      "module": "u_baud_gen",
+      "rtl_signal": "u_baud_gen.tick",
+      "instance_name": "u_scan_113_u_baud_gen_tick",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "clk",
+      "preceded_by_lockup": "u_dft_lockup_07",
+      "reset_bit": 0,
+      "placed_x_um": 131.33,
+      "placed_y_um": 74.8,
+      "scd_pin_xy_um": [
+        129.758,
+        74.291
+      ],
+      "q_pin_xy_um": [
+        136.857,
+        74.689
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 59.721
+    },
+    {
+      "scan_index": 178,
+      "logical_index": 48,
+      "module": "u_spi2apb",
+      "rtl_signal": "u_spi2apb.pslverr_lat",
+      "instance_name": "u_scan_048_u_spi2apb_pslverr_lat",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "clk",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 137.77,
+      "placed_y_um": 77.52,
+      "scd_pin_xy_um": [
+        136.198,
+        78.029
+      ],
+      "q_pin_xy_um": [
+        143.297,
+        77.631
+      ],
+      "orient": "FS",
+      "segment_manhattan_um": 3.999
+    },
+    {
+      "scan_index": 179,
+      "logical_index": 176,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rx_valid",
+      "instance_name": "u_scan_176_u_uart_rx_rx_valid",
+      "orig_cell_type": "sky130_fd_sc_hd__dfrtp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfrtp_1",
+      "clock_net": "clk",
+      "preceded_by_lockup": null,
+      "reset_bit": 0,
+      "placed_x_um": 59.11,
+      "placed_y_um": 47.6,
+      "scd_pin_xy_um": [
+        57.538,
+        47.091
+      ],
+      "q_pin_xy_um": [
+        64.637,
+        47.489
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 116.299
+    },
+    {
+      "scan_index": 180,
+      "logical_index": 143,
+      "module": "u_uart_rx",
+      "rtl_signal": "u_uart_rx.rts_n_rst",
+      "instance_name": "u_scan_143_u_uart_rx_rts_n_rst",
+      "orig_cell_type": "sky130_fd_sc_hd__dfstp_1",
+      "cell_type": "sky130_fd_sc_hd__sdfstp_1",
+      "clock_net": "clk",
+      "preceded_by_lockup": null,
+      "reset_bit": 1,
+      "placed_x_um": 81.19,
+      "placed_y_um": 96.56,
+      "scd_pin_xy_um": [
+        75.193,
+        96.42
+      ],
+      "q_pin_xy_um": [
+        87.17,
+        96.428
+      ],
+      "orient": "N",
+      "segment_manhattan_um": 59.487
+    }
+  ]
+}
